@@ -34,8 +34,8 @@ test('does not request the postcard image after the season ends', async ({
 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page.getByRole('region', { name: /Felices fiestas/ })).toHaveCount(
-    0
-  );
+  await expect(
+    page.getByRole('region', { name: /Felices fiestas/ })
+  ).toHaveCount(0);
   expect(requests).toEqual([]);
 });
