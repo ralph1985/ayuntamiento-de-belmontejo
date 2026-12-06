@@ -16,7 +16,9 @@ test('shows the Belmontejo postcard only on the homepage during the holidays', a
   await expect(image).toBeVisible();
   await expect(image).toHaveAttribute('src', postcardImage);
   await expect
-    .poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth))
+    .poll(() =>
+      image.evaluate(node => Number(Reflect.get(node, 'naturalWidth')))
+    )
     .toBeGreaterThan(0);
 
   await page.goto('/noticias/');
