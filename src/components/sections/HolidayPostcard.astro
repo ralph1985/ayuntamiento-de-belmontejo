@@ -1,0 +1,57 @@
+<template id="holiday-postcard-template">
+  <section
+    class="holiday-postcard site-container"
+    aria-labelledby="holiday-title"
+  >
+    <h2 id="holiday-title" class="holiday-postcard__accessible">
+      Felices fiestas, Belmontejo
+    </h2>
+    <p class="holiday-postcard__accessible">
+      Que la ilusión de estas fechas nos encuentre juntos.
+    </p>
+    <img
+      src="/assets/holiday/belmontejo-nevado.webp"
+      alt="Belmontejo nevado al amanecer, con la iglesia sobre los tejados y las luces del pueblo"
+      width="1200"
+      height="800"
+      decoding="async"
+    />
+  </section>
+</template>
+
+<script>
+  import { isHolidaySeason } from '@js/holiday-season';
+
+  document.addEventListener('astro:page-load', () => {
+    const template = document.querySelector<HTMLTemplateElement>(
+      '#holiday-postcard-template'
+    );
+
+    if (template && isHolidaySeason()) {
+      template.replaceWith(template.content.cloneNode(true));
+    }
+  });
+</script>
+
+<style>
+  .holiday-postcard {
+    max-width: 53rem;
+    margin-block: clamp(2rem, 5vw, 4rem);
+  }
+
+  .holiday-postcard img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.875rem;
+  }
+
+  .holiday-postcard__accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
