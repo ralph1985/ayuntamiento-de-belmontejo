@@ -7,8 +7,8 @@ category: 'Info General'
 guid: 'https://www.bandomovil.com/vercomunicado.php?cod_municipio=belmontejo&amp;id=1684101'
 link: 'https://www.bandomovil.com/vercomunicado.php?cod_municipio=belmontejo&amp;id=1684101'
 isFeatured: true
-isUsefulForGuide: true
-guideDecisionSource: codex
+isUsefulForGuide: false
+guideDecisionSource: fallback
 ---
 
 🚜🌱🌿 CURSO DE _RENOVACIÓN DEL CARNÉ DE MANIPULACIÓN DE PRODUCTOS FITOSANITARIOS_ 🚜🌱🌿
