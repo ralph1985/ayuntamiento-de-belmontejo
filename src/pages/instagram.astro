@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import InstagramFeed from '@components/sections/InstagramFeed.astro';
+import Landing from '@components/sections/Landing.astro';
+import landingImage from '@data/landingImage';
+import { getInstagramArchive } from '@data/instagramPosts';
+
+export const prerender = true;
+const instagramArchive = getInstagramArchive();
+const feedTitle = instagramArchive.currentMonth
+  ? 'Actualidad municipal en Instagram'
+  : 'Últimas publicaciones en Instagram';
+---
+
+<BaseLayout
+  title="Instagram - Ayuntamiento de Belmontejo"
+  description="Publicaciones del Ayuntamiento de Belmontejo en Instagram."
+  preloadedImage={landingImage}
+>
+  <Landing title="Instagram" image={landingImage}>
+    <p>Consulta las publicaciones del Ayuntamiento de Belmontejo.</p>
+  </Landing>
+
+  <InstagramFeed
+    eyebrow="Redes sociales"
+    title={feedTitle}
+    description="Avisos, actividades y proyectos del Ayuntamiento de Belmontejo, resumidos para consultarlos de un vistazo."
+    buttonLabel="Seguir en Instagram"
+    buttonHref="https://www.instagram.com/aytobelmontejo/"
+    posts={instagramArchive.visibleMonth?.posts ?? []}
+    monthKey={instagramArchive.visibleMonth?.key}
+    monthLabel={instagramArchive.visibleMonth?.label}
+    isFallback={!instagramArchive.currentMonth &&
+      !!instagramArchive.visibleMonth}
+    archiveHref="/instagram/archivo/"
+    archiveLinkLabel="Ver archivo"
+  />
+</BaseLayout>

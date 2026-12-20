@@ -26,7 +26,7 @@ const modalId = `${id}-modal`;
 ---
 
 <section id={id} class={sectionClass}>
-  <div class="cs-container">
+  <div class="site-container site-container--wide">
     {heading?.topper && <span class="cs-topper">{heading.topper}</span>}
     {heading?.title && <h2 class="cs-title">{heading.title}</h2>}
     {heading?.description && <p class="cs-text">{heading.description}</p>}
@@ -36,13 +36,11 @@ const modalId = `${id}-modal`;
         rows.map((row, rowIndex) => (
           <div class={`cs-row cs-row-${rowIndex + 1}`}>
             {row.map((image, imageIndex) => (
-              <div
+              <button
+                type="button"
                 class="cs-picture-button"
-                role="button"
-                tabindex="0"
                 aria-label={`Ver imagen: ${image.alt}`}
                 data-modal-trigger
-                data-image-src={image.desktopSrc}
                 data-image-alt={image.alt}
               >
                 <picture class={`cs-picture cs-picture${imageIndex + 1}`}>
@@ -63,7 +61,7 @@ const modalId = `${id}-modal`;
                     height={image.height ?? 560}
                   />
                 </picture>
-              </div>
+              </button>
             ))}
           </div>
         ))
@@ -102,14 +100,13 @@ const modalId = `${id}-modal`;
   @media only screen and (min-width: 0em) {
     .c-image-gallery {
       text-align: center;
-      padding: var(--sectionPadding);
+      padding: var(--section-padding);
       position: relative;
       overflow: hidden;
 
-      .cs-container {
-        width: 100%;
-        max-width: (1322/16em);
-        margin: auto;
+      .site-container {
+        max-width: none;
+        margin-inline: auto;
       }
 
       .cs-topper {
@@ -160,20 +157,20 @@ const modalId = `${id}-modal`;
         color: inherit;
 
         &:focus-visible {
-          outline: 3px solid var(--primary, #006a6a);
+          outline: 3px solid var(--color-action);
           outline-offset: 4px;
         }
 
         &:hover .cs-picture,
         &:focus-visible .cs-picture {
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+          box-shadow: var(--shadow-lg);
           transform: translateY(-4px);
         }
       }
 
       .cs-picture {
         border-radius: (12/16em);
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--shadow-md);
         transition:
           box-shadow 0.3s ease,
           transform 0.3s ease;
@@ -243,44 +240,16 @@ const modalId = `${id}-modal`;
   }
 
   @media only screen and (min-width: 0em) {
-    body.dark-mode {
-      .c-image-gallery {
-        .cs-title {
-          color: var(--bodyTextColorWhite);
-        }
-      }
-
-      .c-image-gallery__modal {
-        --modal-dialog-background: var(--background-sections, var(--medium));
-        --modal-dialog-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
-        --modal-image-background: rgba(15, 23, 42, 0.6);
-        --modal-close-color: var(--text-primary);
-        --modal-close-hover-color: var(--primaryLight);
-      }
-
-      .c-image-gallery__dialog {
-        --gallery-modal-border: 1px solid rgba(255, 255, 255, 0.1);
-        color: var(--bodyTextColorWhite, #f5f5f5);
-      }
-
-      .c-image-gallery__caption {
-        color: var(--bodyTextColorWhite, #f5f5f5);
-      }
-
-      .c-image-gallery__close {
-        background: rgba(255, 255, 255, 0.2);
-      }
-    }
   }
 
   .c-image-gallery__modal {
     --modal-padding: clamp(1rem, 4vw, (32/16rem));
-    --modal-overlay-background: rgba(0, 0, 0, 0.65);
-    --modal-dialog-background: var(--background-sections, #fff);
+    --modal-overlay-background: rgb(var(--color-overlay-rgb) / 72%);
+    --modal-dialog-background: var(--color-bg-subtle);
     --modal-dialog-radius: (18/16rem);
     --modal-dialog-padding: clamp(1rem, 4vw, (32/16rem));
     --gallery-modal-image-padding: clamp(0.5rem, 2vw, (20/16rem));
-    --modal-dialog-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    --modal-dialog-shadow: var(--shadow-lg);
 
     .c-modal__overlay {
       backdrop-filter: blur(2px);
@@ -299,9 +268,9 @@ const modalId = `${id}-modal`;
     gap: (12/16rem);
     overflow: hidden;
     box-sizing: border-box;
-    border: var(--gallery-modal-border, 1px solid rgba(15, 23, 42, 0.08));
-    background: var(--modal-dialog-background, #fff);
-    box-shadow: var(--modal-dialog-shadow, 0 20px 60px rgba(0, 0, 0, 0.35));
+    border: var(--gallery-modal-border, 1px solid var(--color-border));
+    background: var(--modal-dialog-background, var(--color-surface));
+    box-shadow: var(--modal-dialog-shadow, var(--shadow-lg));
 
     img {
       width: 100%;
@@ -315,8 +284,8 @@ const modalId = `${id}-modal`;
   }
 
   .c-image-gallery__close {
-    background: var(--primary);
-    color: var(--on-primary);
+    background: var(--color-action);
+    color: var(--color-on-action);
     border: none;
     border-radius: 999px;
     width: (32/16rem);
@@ -330,7 +299,7 @@ const modalId = `${id}-modal`;
 
   .c-image-gallery__caption {
     font-size: (16/16rem);
-    color: var(--text-primary);
+    color: var(--color-text);
     text-align: center;
     width: 100%;
   }

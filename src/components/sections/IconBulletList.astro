@@ -18,22 +18,40 @@ const sectionClass = ['services', customClass].filter(Boolean).join(' ');
 
 <section id={id} class={sectionClass} aria-label="Conoce Belmontejo">
   {
-    items.map(item => (
-      <article class="card">
-        <picture>
-          <img
-            aria-hidden="true"
-            decoding="async"
-            src={item.icon}
-            alt={item.iconAlt}
-            width={item.iconWidth ?? 48}
-            height={item.iconHeight ?? 48}
-          />
-        </picture>
-        <h2>{item.title}</h2>
-        <p>{item.description}</p>
-      </article>
-    ))
+    items.map(item =>
+      item.href ? (
+        <a class="card" href={item.href}>
+          <picture>
+            <img
+              aria-hidden="true"
+              decoding="async"
+              src={item.icon}
+              alt={item.iconAlt}
+              width={item.iconWidth ?? 48}
+              height={item.iconHeight ?? 48}
+            />
+          </picture>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+          <span class="card-link">Conocer más</span>
+        </a>
+      ) : (
+        <article class="card">
+          <picture>
+            <img
+              aria-hidden="true"
+              decoding="async"
+              src={item.icon}
+              alt={item.iconAlt}
+              width={item.iconWidth ?? 48}
+              height={item.iconHeight ?? 48}
+            />
+          </picture>
+          <h2>{item.title}</h2>
+          <p>{item.description}</p>
+        </article>
+      )
+    )
   }
 </section>
 
@@ -43,8 +61,8 @@ const sectionClass = ['services', customClass].filter(Boolean).join(' ');
       width: min(100% - 2rem, 75rem);
       margin: clamp(2.5rem, 5vw, 4rem) auto;
       padding: clamp(1.5rem, 4vw, 3rem);
-      background: var(--background-sections);
-      border: 1px solid var(--border-color);
+      background: var(--color-bg-subtle);
+      border: 1px solid var(--color-border);
       border-radius: 1rem;
       position: relative;
       z-index: 100;
@@ -65,7 +83,7 @@ const sectionClass = ['services', customClass].filter(Boolean).join(' ');
           height: 3.5rem;
           margin: auto;
           margin-bottom: 1.25rem;
-          background: var(--secondary);
+          background: var(--color-territory-surface);
           border-radius: 0.75rem;
           display: flex;
           justify-content: center;
@@ -83,7 +101,7 @@ const sectionClass = ['services', customClass].filter(Boolean).join(' ');
           line-height: 1.2;
           text-align: left;
           margin-bottom: 0.75rem;
-          color: var(--text-primary);
+          color: var(--color-text);
         }
 
         p {
@@ -91,6 +109,20 @@ const sectionClass = ['services', customClass].filter(Boolean).join(' ');
           text-align: left;
           width: 100%;
           opacity: 1;
+        }
+
+        .card-link {
+          display: inline-block;
+          margin-top: 1rem;
+          color: var(--color-link);
+          font-size: 0.9rem;
+          font-weight: 700;
+        }
+
+        &:focus-visible {
+          outline: 3px solid var(--color-accent);
+          outline-offset: 0.35rem;
+          border-radius: 0.5rem;
         }
       }
     }
@@ -120,19 +152,5 @@ const sectionClass = ['services', customClass].filter(Boolean).join(' ');
   }
 
   @media only screen and (min-width: 0em) {
-    body.dark-mode {
-      .services {
-        background: var(--medium);
-
-        picture {
-          background: var(--primary);
-        }
-
-        h2 {
-          font-weight: bold;
-          color: var(--text-primary);
-        }
-      }
-    }
   }
 </style>

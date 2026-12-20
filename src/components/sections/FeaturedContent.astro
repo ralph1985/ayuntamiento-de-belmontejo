@@ -1,23 +1,30 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import { formatDate } from '@js/utils';
+import { getStaticContentImage } from '@data/contentImage';
+import { isCurrentlyFeatured } from '@data/featuredContent';
 import '@styles/sidebar.less';
 
 interface Props {
   type?: 'noticias' | 'bandos' | 'both';
   limit?: number;
+  perTypeLimit?: number;
   excludeCurrentPost?: string;
 }
 
-const { type = 'both', limit = 3, excludeCurrentPost } = Astro.props;
+const {
+  type = 'both',
+  limit = 3,
+  perTypeLimit,
+  excludeCurrentPost,
+} = Astro.props;
 
 let featuredContent: any[] = [];
 
 if (type === 'noticias' || type === 'both') {
   const noticias = await getCollection('noticias');
   const featuredNoticias = noticias
-    .filter(post => post.data.isFeatured === true)
+    .filter(post => isCurrentlyFeatured(post))
     .filter(post =>
       excludeCurrentPost ? post.id !== excludeCurrentPost : true
     )
@@ -28,12 +35,31 @@ if (type === 'noticias' || type === 'both') {
 if (type === 'bandos' || type === 'both') {
   const bandos = await getCollection('bandos');
   const featuredBandos = bandos
-    .filter(post => post.data.isFeatured === true)
+    .filter(post => isCurrentlyFeatured(post))
     .filter(post =>
       excludeCurrentPost ? post.id !== excludeCurrentPost : true
     )
     .map(post => ({ ...post, contentType: 'bandos' }));
   featuredContent.push(...featuredBandos);
+}
+
+if (type === 'both' && perTypeLimit !== undefined) {
+  featuredContent = [
+    ...featuredContent
+      .filter(post => post.contentType === 'noticias')
+      .sort(
+        (a, b) =>
+          new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+      )
+      .slice(0, perTypeLimit),
+    ...featuredContent
+      .filter(post => post.contentType === 'bandos')
+      .sort(
+        (a, b) =>
+          new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+      )
+      .slice(0, perTypeLimit),
+  ];
 }
 
 // Sort by date and limit results
@@ -80,8 +106,8 @@ const getContentTypeLabel = (contentType: string) => {
     <a class="news-sidebar_widget-link" href={getUrlPath(post)}>
       {post.data.image ? (
         <picture class="news-sidebar_widget-image">
-          <Image
-            src={post.data.image}
+          <img
+            src={getStaticContentImage(post.data.image)?.thumb}
             alt={post.data.imageAlt || post.data.title}
             width="60"
             height="60"
@@ -176,7 +202,7 @@ const getContentTypeLabel = (contentType: string) => {
 
 <style>
   .no-featured-message {
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
     font-style: italic;
     font-size: 0.875rem;
     text-align: center;
@@ -184,25 +210,25 @@ const getContentTypeLabel = (contentType: string) => {
   }
 
   .news-sidebar_widget-image--placeholder {
-    background-color: var(--surface-muted);
+    background-color: var(--color-surface-muted);
     border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-secondary);
+    color: var(--color-text-muted);
   }
 
   .news-sidebar_widget-category {
     display: block;
     font-size: 0.75rem;
-    color: var(--primary);
+    color: var(--color-link);
     font-weight: 500;
     margin-top: 0.25rem;
   }
 
   .content-type-badge {
-    --badge-bg: var(--primary, #285c8d);
-    --badge-color: var(--text-white, #f5f1e9);
+    --badge-bg: var(--color-action);
+    --badge-color: var(--color-on-action);
     display: inline-flex;
     align-items: center;
     font-size: 0.6875rem;
@@ -215,8 +241,8 @@ const getContentTypeLabel = (contentType: string) => {
     line-height: 1;
     background-color: var(--badge-bg);
     color: var(--badge-color);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
     transition:
       background-color 0.2s ease,
       color 0.2s ease,
@@ -225,21 +251,12 @@ const getContentTypeLabel = (contentType: string) => {
   }
 
   .content-type-badge--noticias {
-    --badge-bg: var(--primary, #285c8d);
-    --badge-color: var(--text-white, #f5f1e9);
+    --badge-bg: var(--color-action);
+    --badge-color: var(--color-on-action);
   }
 
   .content-type-badge--bandos {
-    --badge-bg: var(--accent, #b35030);
-    --badge-color: var(--text-white, #f5f1e9);
-  }
-
-  body.dark-mode .content-type-badge {
-    border-color: rgba(255, 255, 255, 0.16);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-  }
-
-  body.dark-mode .content-type-badge--bandos {
-    --badge-color: var(--on-accent);
+    --badge-bg: var(--color-accent);
+    --badge-color: var(--color-on-accent);
   }
 </style>

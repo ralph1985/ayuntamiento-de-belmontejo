@@ -10,6 +10,16 @@
     "children": []
   },
   {
+    "key": "Descubre Belmontejo",
+    "url": "/descubre-belmontejo/",
+    "children": []
+  },
+  {
+    "key": "Necrópolis visigoda",
+    "url": "/patrimonio/necropolis-visigoda/",
+    "children": []
+  },
+  {
     "key": "Noticias",
     "url": "/noticias/",
     "children": []
@@ -20,16 +30,42 @@
     "children": []
   },
   {
+    "key": "Instagram",
+    "url": "/instagram/",
+    "children": []
+  },
+  {
+    "key": "Guía práctica",
+    "url": "/guia-practica/",
+    "children": []
+  },
+  {
     "key": "Proyectos",
     "url": "/proyectos/",
     "children": [
+      {
+        "key": "Recuperación de la Enrama",
+        "url": "/proyectos/enrama/"
+      },
+      {
+        "key": "Pista de pádel",
+        "url": "/proyectos/proyecto-2/"
+      },
+      {
+        "key": "Vivienda de Mayores",
+        "url": "/proyectos/vivienda-de-mayores/"
+      },
+      {
+        "key": "Comunidad Energética",
+        "url": "/proyectos/comunidad-energetica/"
+      },
       {
         "key": "Camping rural",
         "url": "/proyectos/proyecto-1/"
       },
       {
-        "key": "Pista de pádel",
-        "url": "/proyectos/proyecto-2/"
+        "key": "Red de agua",
+        "url": "/proyectos/red-abastecimiento-agua/"
       }
     ]
   },
@@ -37,11 +73,5 @@
     "key": "Buscador",
     "url": "/buscar/",
     "children": []
-  },
-  {
-    "key": "Administración",
-    "url": "/admin",
-    "children": [],
-    "isAdmin": true
   }
 ]

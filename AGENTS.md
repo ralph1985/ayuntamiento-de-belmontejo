@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-The Astro site lives in `src/`. Place routed pages in `src/pages`, reusable UI in `src/components`, shared wrappers in `src/layouts`, and Decap CMS collections in `src/content`. Static assets and the `/admin` panel belong in `public/`. Automation scripts sit in `scripts/`—`fetch-bandos.js` refreshes municipal notices. Build output is written to `dist/`; never commit generated files.
+The Astro site lives in `src/`. Place routed pages in `src/pages`, reusable UI in `src/components`, shared wrappers in `src/layouts`, and editorial collections in `src/content`. Static assets belong in `public/`. Automation scripts sit in `scripts/`—`fetch-bandos.js` refreshes municipal notices. Build output is written to `dist/`; never commit generated files.
 
 ## Build, Test, and Development Commands
 
@@ -27,15 +27,8 @@ End-to-end specs live under `tests/e2e`. The active suite covers functional flow
 
 The repo follows Conventional Commits (`feat:`, `fix:`, `test:`). Write present-tense summaries and scope prefixes when relevant (e.g., `feat(home): add hero banner`). Commit messages must be in English. For pull requests, include: purpose summary, linked Jira/GitHub issue, test evidence (`pnpm run lint`, `pnpm run test:e2e` output), and screenshots or snapshot diffs for UI work. Flag environment or CMS schema changes explicitly so reviewers can coordinate deployments.
 
+Never commit or push directly to `main`. Create or reuse a dedicated branch, push it, and open a Pull Request. Before committing, inspect the exact staged diff and keep unrelated local changes out of the commit. If branch protection, required checks, authentication, or another delivery step blocks the workflow, notify Rafa with the concrete blocker before changing the publication path. Merge only through the Pull Request after the required checks pass and report the PR, merge result, and final repository status.
+
 ## Security & Configuration Notes
 
-Store secrets in `.env` (see `README.md` for required keys). Do not commit `.env` or Playwright artifacts containing credentials. Local scripts fall back to mock OAuth secrets, but production requires valid `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET` variables on Vercel. Review CMS admin exposure before enabling `PUBLIC_ADMIN_MENU=true`.
-
-## Gestión de tareas y horas
-
-- Al empezar, identifica el `projectId` en `../../dashboard/data/projects.json`.
-- Busca si ya existe una tarea "En curso" en `../../dashboard/data/projects-tasks.json` para ese `projectId`.
-- Si existe, registra el tiempo en `../../dashboard/data/task-entries.json` con `taskId`, `date` (`dd/mm/aaaa`), `hours` y `note`; añade siempre una nota en `../../dashboard/data/task-notes.json`.
-- Si no existe, crea una nueva tarea (recomendado: `node ../../dashboard/scripts/add-task.js` desde el monorepo) o edita a mano en `projects-tasks.json` con `id` incremental, `title`, `projectId`, `phase`, `status`, `ownerId`, `startDate`, `endDate`, y luego añade la entrada de horas en `task-entries.json`.
-- El `ownerId` debe existir en `../../dashboard/data/people.json`.
-- Proyecto de referencia para este repo: `Ayuntamiento de Belmontejo`.
+Store secrets in `.env` (see `README.md` for required keys). Do not commit `.env` or Playwright artifacts containing credentials.

@@ -11,14 +11,12 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
   #search-section {
-    padding: var(--sectionPadding);
-    background-color: var(--background-main);
+    padding: var(--section-padding);
+    background-color: var(--color-bg);
 
-    .cs-container {
-      width: 100%;
-      /* changes to 1280px at desktop */
-      max-width: (550/16rem);
-      margin: auto;
+    .site-container {
+      max-width: none;
+      margin-inline: auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -35,13 +33,13 @@
       width: 100%;
       max-width: (600/16rem);
       padding: (24/16rem);
-      background: var(--background-secondary, #f8f9fa);
+      background: var(--color-bg-subtle);
       border-radius: (8/16rem);
-      border: 1px solid var(--border-color, #e0e0e0);
+      border: 1px solid var(--color-border);
 
       h3 {
         margin: 0 0 (16/16rem) 0;
-        color: var(--headerColor);
+        color: var(--color-text);
         font-size: (20/16rem);
       }
 
@@ -54,7 +52,7 @@
           position: relative;
           margin-bottom: (8/16rem);
           padding-left: (24/16rem);
-          color: var(--bodyTextColor);
+          color: var(--color-text-muted);
           font-size: (16/16rem);
           line-height: 1.5em;
 
@@ -63,7 +61,7 @@
             position: absolute;
             left: 0;
             top: 0;
-            color: var(--primary, #ffba43);
+            color: var(--color-link);
             font-weight: bold;
           }
 
@@ -79,8 +77,8 @@
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
   #search-section {
-    .cs-container {
-      max-width: (1280/16rem);
+    .site-container {
+      max-width: none;
     }
 
     .cs-search-wrapper {
@@ -98,8 +96,8 @@
   #search-section {
     padding: (32/16rem) (16/16rem);
 
-    .cs-container {
-      max-width: 100%;
+    .site-container {
+      max-width: none;
       gap: (32/16rem);
       padding: 0 (8/16rem);
     }
@@ -128,11 +126,5 @@
         }
       }
     }
-  }
-}
-
-body.dark-mode {
-  .cs-search-tips {
-    background-color: var(--background-sections) !important;
   }
 }

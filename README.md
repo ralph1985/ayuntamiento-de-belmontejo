@@ -5,16 +5,16 @@ Este proyecto es el sitio web oficial del Ayuntamiento de Belmontejo, diseñado 
 ## Características
 
 - **Anuncios Oficiales (Bandos):** Muestra los bandos municipales, obtenidos automáticamente a través de un script.
+- **Instagram municipal:** Integra las publicaciones autorizadas de Instagram y las analiza con Codex antes de publicarlas.
 - **Noticias y Proyectos:** Secciones para mantener a los ciudadanos informados sobre las últimas noticias y proyectos del ayuntamiento.
 - **Información del Pueblo:** Detalles sobre la historia, lugares de interés y otra información relevante sobre Belmontejo.
-- **Administración de Contenido:** Utiliza Decap CMS para una fácil gestión del contenido del sitio.
+- **Contenido editorial:** Los textos y avisos se mantienen como archivos versionados del proyecto.
 - **Diseño Adaptable:** Interfaz accesible y fácil de usar en diferentes dispositivos.
 
 ## Tecnologías Utilizadas
 
 - **Astro:** Framework de desarrollo para construir sitios web rápidos y optimizados.
 - **Vercel:** Plataforma para el despliegue y alojamiento del sitio.
-- **Decap CMS:** Sistema de gestión de contenido (CMS) para actualizar el contenido de forma sencilla.
 - **Node.js:** Entorno de ejecución para los scripts del proyecto.
 
 ## Estructura del Proyecto
@@ -24,12 +24,12 @@ El proyecto sigue la convención de Astro y añade algunos directorios auxiliare
 - **/src/pages/**: rutas del sitio (bandos, noticias, páginas estáticas y API).
 - **/src/components/**: componentes reutilizables.
 - **/src/layouts/**: envoltorios compartidos para las páginas.
-- **/src/content/**: colecciones gestionadas por Decap CMS y Markdown generado automáticamente.
+- **/src/content/**: colecciones de noticias, bandos y FAQs en Markdown.
 - **/src/assets**, **/src/icons**, **/src/styles**, **/src/js**: recursos estáticos, iconografía, utilidades de estilo y scripts de apoyo.
 - **/src/data/**: fuentes de datos estáticas que se consumen en el build.
 - **/scripts/**: automatizaciones (`fetch-bandos.js`, `run-e2e.js`).
 - **/tests/**: pruebas unitarias (`tests/unit`) y flujos end-to-end (`tests/e2e`).
-- **/public/**: archivos estáticos servidos tal cual, incluido el panel `/admin`.
+- **/public/**: archivos estáticos servidos tal cual.
 - **/dist/**: salida del build (no debe versionarse).
 - **/coverage/** y **/test-results/**: artefactos generados por Vitest y Playwright.
 
@@ -96,6 +96,7 @@ Si ya tenías el repositorio clonado antes de activar LFS, ejecuta igualmente `g
 | `pnpm run build`                  | Genera la versión optimizada en `dist/`.                                                                                 |
 | `pnpm run preview`                | Alias de `astro dev`. Para revisar la build estática ejecuta `pnpm run build && pnpm exec astro preview`.                |
 | `pnpm run fetch-bandos`           | Descarga el feed RSS municipal y crea/actualiza Markdown en `src/content/bandos/`, formateando con Prettier al terminar. |
+| `pnpm run fetch-instagram`        | Sincroniza publicaciones autorizadas de Instagram, las clasifica con Codex y actualiza `src/data/instagramPosts.json`.   |
 | `pnpm run lint`                   | Ejecuta ESLint con las reglas de Astro, TypeScript y accesibilidad.                                                      |
 | `pnpm run lint:fix`               | Igual que `lint` pero aplica autocorrecciones posibles.                                                                  |
 | `pnpm run format`                 | Verifica el formato con Prettier.                                                                                        |
@@ -115,7 +116,7 @@ Si ya tenías el repositorio clonado antes de activar LFS, ejecuta igualmente `g
 
 ### End-to-End (Playwright)
 
-- `scripts/run-e2e.js` se asegura de construir el sitio antes de lanzar Playwright y aporta valores ficticios para `OAUTH_GITHUB_CLIENT_ID` y `OAUTH_GITHUB_CLIENT_SECRET` si no están definidos.
+- `scripts/run-e2e.js` se asegura de construir el sitio antes de lanzar Playwright.
 - Todas las banderas y argumentos tras `pnpm run test:e2e -- ...` se transfieren a `pnpm exec playwright test` (por ejemplo, `--update-snapshots`, `--project=chromium`).
 - Puedes limitar la ejecución a subconjuntos definidos en `scripts/e2e-groups.js` con `pnpm run test:e2e -- --group <nombre>` (por ejemplo, `flows:navigation`).
 - Las specs y snapshots visuales se conservan en `tests/e2e/specs/visual/` y `tests/e2e/__screenshots__/`, pero están desactivados hasta que se revisen y regeneren sus bases de referencia.
@@ -135,14 +136,48 @@ El comando `pnpm run fetch-bandos` consume el RSS municipal (`https://www.bandom
 - Marca bandos recientes o con palabras clave como `isFeatured`.
 - Evita reescribir archivos sin cambios y formatea solo los bandos generados.
 
-El flujo de GitHub Actions puede ejecutarse manualmente desde la pestaña Actions y abre o actualiza una PR revisable contra `main`. La sincronización periódica se realiza mediante `scripts/sync-bandos-cron.sh`: descarga el RSS, valida el contenido con unitarios y build y publica en `main` solo si hay cambios. Nunca instala dependencias ni continúa si el árbol de trabajo no está limpio. Tras un `push` correcto, envía un aviso SMTP con los archivos publicados a `BANDOS_NOTIFY_TO`. Configura `BANDOS_SMTP_HOST`, `BANDOS_SMTP_PORT`, `BANDOS_SMTP_SECURE`, `BANDOS_SMTP_USER`, `BANDOS_SMTP_PASSWORD`, `BANDOS_NOTIFY_FROM` y `BANDOS_NOTIFY_TO` en el archivo local `.env`; no se versionan credenciales. En el servidor autorizado, programa una ejecución diaria con cron, por ejemplo:
+La sincronización periódica se realiza mediante `scripts/sync-bandos-cron.sh`: bloquea ejecuciones concurrentes, alinea `main` con `origin/main`, trabaja en un worktree temporal y descarga el RSS municipal. Si hay cambios, ejecuta los tests y el build, crea una rama `chore/bandos-sync-*`, la publica y abre una Pull Request contra `main`. Espera los checks obligatorios verdes, fusiona la PR y vuelve a alinear `main` local con `origin/main`; nunca hace push directo a `main`. Si existe una PR de bandos abierta, reanuda sus checks en lugar de crear otra. No instala dependencias en el checkout principal ni continúa si el árbol no está limpio. Tras una fusión correcta, envía un aviso SMTP con los archivos publicados a `BANDOS_NOTIFY_TO`. Configura `BANDOS_SMTP_HOST`, `BANDOS_SMTP_PORT`, `BANDOS_SMTP_SECURE`, `BANDOS_SMTP_USER`, `BANDOS_SMTP_PASSWORD`, `BANDOS_NOTIFY_FROM` y `BANDOS_NOTIFY_TO` en el archivo local `.env`; no se versionan credenciales. En el servidor autorizado, programa una ejecución diaria o periódica con cron, por ejemplo:
 
 ```cron
 PATH=/home/rafa/.nvm/versions/node/v22.23.1/bin:/usr/local/bin:/usr/bin:/bin
-23 7 * * * /home/rafa/dev/ayuntamiento-de-belmontejo/scripts/sync-bandos-cron.sh >> /tmp/ayuntamiento-belmontejo-bandos.log 2>&1
+CRON_TZ=Europe/Madrid
+0 2,5,8,11,14,17,20,23 * * * /home/rafa/dev/ayuntamiento-de-belmontejo/scripts/sync-bandos-cron.sh >> /tmp/ayuntamiento-belmontejo-bandos.log 2>&1
 ```
 
-La hora se interpreta en la zona horaria del servidor. Para comprobar el proceso sin publicar cambios, usa `SYNC_BANDOS_DRY_RUN=1 scripts/sync-bandos-cron.sh`.
+La hora se interpreta en la zona horaria indicada. Para comprobar el proceso sin crear ramas, PRs ni fusionar cambios, usa `SYNC_BANDOS_DRY_RUN=1 scripts/sync-bandos-cron.sh`.
+
+## Automatización de Instagram
+
+La sincronización de Instagram abre el perfil público con Playwright, recoge los enlaces visibles de publicaciones y visita cada una para obtener sus metadatos públicos. No necesita token ni `user_id` para leer Instagram. Configura opcionalmente `INSTAGRAM_PROFILE_URL`, `INSTAGRAM_SCRAPE_LIMIT` y `INSTAGRAM_NAVIGATION_TIMEOUT_MS`, además de las variables `INSTAGRAM_SMTP_*` e `INSTAGRAM_NOTIFY_*` para recibir el correo; si no existen, reutiliza las variables SMTP de bandos. El script deduplica por el identificador del permalink, pasa las publicaciones nuevas por Codex y deja publicadas las extraídas del perfil aunque no sean relevantes para portada.
+
+El sincronizador conserva las publicaciones históricas aunque Instagram solo muestre una ventana limitada de publicaciones recientes. Cada ejecución usa un worktree temporal para no quedar bloqueada por cambios locales, crea una rama y abre un Pull Request contra `main`. Espera los checks obligatorios y fusiona el PR automáticamente cuando todos pasan; nunca hace push directo a `main`. El cron de producción se ejecuta 30 minutos después del de bandos: 02:30, 05:30, 08:30, 11:30, 14:30, 17:30, 20:30 y 23:30 en `Europe/Madrid`:
+
+```cron
+CRON_TZ=Europe/Madrid
+30 2,5,8,11,14,17,20,23 * * * /home/rafa/dev/ayuntamiento-de-belmontejo/scripts/sync-instagram-cron.sh >> /tmp/ayuntamiento-belmontejo-instagram.log 2>&1
+```
+
+El cron necesita una sesión válida de GitHub CLI en el host. Renúevala fuera del sandbox con `gh auth refresh -h github.com` y verifica el resultado con `gh auth status`; el token no se guarda en el repositorio ni se imprime en logs. Ajusta opcionalmente `INSTAGRAM_PR_TIMEOUT_SECONDS` para el límite de espera de los checks.
+
+Para probar el proceso sin crear ramas, PRs ni enviar cambios, usa `INSTAGRAM_SYNC_DRY_RUN=1 scripts/sync-instagram-cron.sh`. El sistema envía un correo cuando fusiona publicaciones nuevas o cuando falla la extracción, validación, autenticación, PR, checks, merge o notificación. No envía correo cuando no hay cambios.
+
+## Descubrimiento automático de noticias
+
+El comando `pnpm run discover-news` invoca Codex con búsqueda web para localizar noticias nuevas de Belmontejo en medios fiables de Cuenca y Castilla-La Mancha. La salida se valida contra la colección existente, excluye bandos y genera una única PR revisable; no publica noticias directamente en `main`. Las imágenes solo se incorporan cuando se puede conservar una atribución visible al medio.
+
+La automatización reutiliza una autenticación válida de `gh` (`gh auth token`) o, como alternativa, `NEWS_GITHUB_TOKEN` (token fino con permisos de contenidos y pull requests). Antes de leer la configuración o iniciar el descubrimiento, el worker se sitúa en `main`, actualiza `origin/main` y alinea la rama local. Si encuentra commits locales, los conserva en una rama local de respaldo antes de restablecer `main`. También reutiliza las variables SMTP de bandos si no se definen las variables `NEWS_*` equivalentes. Para probarla sin escribir archivos, crear ramas ni abrir PR usa `pnpm run discover-news:dry-run`.
+
+Codex también propone si una noticia debe destacarse, pero la decisión final la aplica una regla determinista: solo se destacan noticias directas de Belmontejo, de confianza alta y publicadas en los últimos 30 días. La PR y el correo muestran la decisión, el motivo y la fecha de caducidad. Las destacadas antiguas caducan automáticamente a los 90 días y la portada reserva tres huecos para noticias y tres para bandos.
+
+En el servidor autorizado, programa la ejecución diaria a las 13:00 de Madrid:
+
+```cron
+PATH=/home/rafa/.nvm/versions/node/v22.23.1/bin:/usr/local/bin:/usr/bin:/bin
+CRON_TZ=Europe/Madrid
+0 13 * * * /home/rafa/dev/ayuntamiento-de-belmontejo/scripts/discover-news-cron.sh
+```
+
+Cada ejecución escribe una línea JSON en `var/log/news-discovery/news-discovery-AAAA-MM-DD.jsonl`. El registro conserva 90 días y distingue ejecuciones correctas sin novedades (`no-news`), propuestas enviadas a una PR (`pr-created`), fallos (`failed`) y ejecuciones omitidas por otra ejecución activa (`skipped`). Los fallos envían un aviso usando la configuración SMTP de noticias o, como alternativa, la de bandos. Se puede cambiar la ubicación con `NEWS_LOG_DIR` y la retención con `NEWS_LOG_RETENTION_DAYS`.
 
 ## Calidad y estilo del código
 
@@ -169,35 +204,10 @@ Asegúrate de que el archivo `sonar-project.properties` contiene los identificad
 
 El sitio está configurado para un despliegue continuo en Vercel. Cada vez que se realiza un `push` a la rama principal, se despliega automáticamente una nueva versión.
 
-## Panel de Administración
-
-El sitio incluye un panel de administración de Decap CMS en `/admin`. Para habilitarlo, es necesario configurar la variable de entorno `PUBLIC_ADMIN_MENU` a `true`.
-
 ## Variables de Entorno
 
-Es necesario crear un archivo `.env` en la raíz del proyecto con las siguientes variables para el correcto funcionamiento del panel de administración:
+El formulario de contacto no necesita variables de entorno ni un backend: valida los campos en el navegador y prepara un correo `mailto:` dirigido a `alcaldia@belmontejo.es`. Si el dispositivo no tiene una aplicación de correo configurada, muestra la dirección municipal y una opción para copiarla.
 
-- `GITHUB_CLIENT_ID`: ID de cliente OAuth de GitHub que usa `astro-decap-cms-oauth` en producción (por ejemplo, en Vercel).
-- `GITHUB_CLIENT_SECRET`: Secreto asociado al cliente anterior.
-- `PUBLIC_ADMIN_MENU`: `true` o `false` para mostrar u ocultar el menú de administración en la navegación.
-- `OAUTH_GITHUB_CLIENT_ID` y `OAUTH_GITHUB_CLIENT_SECRET` (opcional): sobrescriben los valores ficticios usados por `scripts/run-e2e.js` durante los builds locales.
-- `RESEND_API_KEY`: clave privada de Resend con permisos para enviar correos.
-- `PUBLIC_RECAPTCHA_SITE_KEY`: clave pública de reCAPTCHA v3 usada por el formulario de contacto para generar el token anti-spam en el navegador.
-- `RECAPTCHA_SECRET_KEY`: clave privada asociada al sitio reCAPTCHA. El endpoint `/api/contacto.json` la usa para validar cada envío antes de reenviar el mensaje por Resend.
+No compartas el archivo `.env` ni las credenciales generadas.
 
-Los campos `contact.formSender` y `contact.formRecipient` (ver `src/data/contact-info.json`) se gestionan desde Decap CMS y controlan el remitente/destinatario usados por la API de Resend. Mientras no exista un remitente bajo el dominio municipal, utiliza `onboarding@resend.dev` (valor ya cargado en `formSender`).
-
-No compartas el archivo `.env` ni las credenciales generadas. Antes de habilitar el panel de administración en un entorno público, revisa que el despliegue esté protegido siguiendo las directrices de Vercel.
-
-### Monitoreo de errores (Sentry)
-
-El SDK de Sentry queda configurado mediante `sentry.client.config.ts` y `sentry.server.config.ts`. Para activarlo, define las siguientes variables:
-
-- `PUBLIC_SENTRY_DSN`: DSN público que se inyecta en el bundle del navegador.
-- `SENTRY_DSN`: DSN privado usado en el runtime del servidor (renderizado SSR en Vercel).
-- `PUBLIC_SENTRY_ENVIRONMENT` / `SENTRY_ENVIRONMENT` (opcional): etiqueta el entorno (`production`, `preview`, etc.). En caso de ausencia se usará `import.meta.env.MODE`.
-- `PUBLIC_SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_TRACES_SAMPLE_RATE` (opcional): ajuste decimal entre `0` y `1` para el muestreo de trazas. Por defecto se envía `0.1`.
-- `PUBLIC_SENTRY_RELEASE` / `SENTRY_RELEASE` (opcional): identifica la release desplegada; si no se define se utiliza automáticamente la versión de `package.json`.
-- `SENTRY_ENABLE_SERVER` (opcional): ajústalo a `true` si quieres habilitar el rastreo de errores en el runtime de servidor. Por defecto permanece desactivado para evitar procesar datos sin consentimiento explícito.
-
-El SDK en el navegador sólo se carga cuando el usuario acepta las cookies analíticas (mismo grupo que Google Analytics). También se expone `import.meta.env.PUBLIC_APP_VERSION` con la versión actual del proyecto, útil para mostrar la release activa en alguna sección de la UI. Si alguna variable no está presente, la inicialización correspondiente se omite de forma silenciosa. La subida automática de _source maps_ está desactivada por defecto para evitar requerir un `SENTRY_AUTH_TOKEN`; si necesitas habilitarla, elimina la opción `sourcemaps.disable` del bloque `sentry()` en `astro.config.mjs` y configura `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` y `SENTRY_PROJECT`.
+La web no recibe ni almacena los datos introducidos en el formulario de contacto. La entrega del mensaje depende de la aplicación de correo que elija la persona usuaria.

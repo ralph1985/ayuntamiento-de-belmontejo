@@ -45,9 +45,7 @@ test.describe('Gestión de cookies', () => {
       .toBe('true');
 
     await expect(page.locator('#cookie-banner')).toBeHidden();
-    await expect(
-      page.locator('#floating-cookie-manager', { hasText: '🍪' })
-    ).toBeVisible();
+    await expect(page.locator('#floating-cookie-manager')).toBeVisible();
   });
 
   test('permite cambiar preferencias desde la Política de Cookies', async ({
@@ -89,6 +87,9 @@ test.describe('Gestión de cookies', () => {
 
     const modal = page.locator('#cookie-settings-modal');
     await expect(modal).toBeVisible();
+    await expect(
+      modal.getByRole('button', { name: 'Cerrar configuración de cookies' })
+    ).toBeFocused();
 
     const analyticsCheckbox = modal.locator('#analytics-cookies');
     await expect(analyticsCheckbox).not.toBeChecked();
@@ -153,9 +154,18 @@ test.describe('Gestión de cookies', () => {
     const modal = page.locator('#cookie-settings-modal');
     await expect(modal).toBeVisible();
 
+    await expect(
+      modal.getByRole('button', { name: 'Cerrar configuración de cookies' })
+    ).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(modal).toBeHidden();
+    await expect(manageButton).toBeFocused();
+
     const analyticsCheckbox = modal.locator('#analytics-cookies');
     await expect(analyticsCheckbox).not.toBeChecked();
 
+    await manageButton.click();
     await page
       .getByRole('button', { name: /Cerrar configuración de cookies/i })
       .click();

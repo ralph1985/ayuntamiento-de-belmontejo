@@ -1,0 +1,162 @@
+{
+  "lastVerified": "2026-08-23",
+  "mapLink": "https://www.google.com/maps/search/?api=1&query=Belmontejo%2C+Cuenca",
+  "categories": [
+    "Todos",
+    "Patrimonio",
+    "Naturaleza",
+    "Servicios",
+    "Educación",
+    "Reciclaje"
+  ],
+  "places": [
+    {
+      "id": "iglesia-nuestra-senora-asuncion",
+      "name": "Iglesia de Nuestra Señora de la Asunción",
+      "category": "Patrimonio",
+      "description": "La iglesia forma parte del paisaje cotidiano y de la memoria histórica de Belmontejo.",
+      "address": "Casco urbano de Belmontejo",
+      "mapsQuery": "Iglesia de Nuestra Señora de la Asunción, Belmontejo, Cuenca",
+      "sourceLabel": "Turismo de Castilla-La Mancha",
+      "sourceHref": "https://www.turismocastillalamancha.es/es/destinos/encanto-rural/cuenca/belmontejo",
+      "mapIcon": "heritage",
+      "latitude": 39.8223706,
+      "longitude": -2.3464065,
+      "coordinateSource": "https://www.openstreetmap.org/way/369543545"
+    },
+    {
+      "id": "ayuntamiento-plaza",
+      "name": "Ayuntamiento de Belmontejo",
+      "category": "Servicios",
+      "description": "La Casa Consistorial donde se atienden las gestiones municipales.",
+      "address": "C/ Pósito, 5, 16779 Belmontejo",
+      "mapsUrl": "https://maps.app.goo.gl/6uVfjtU9YSU8ubnAA",
+      "mapIcon": "civic",
+      "latitude": 39.8210581,
+      "longitude": -2.3452782,
+      "coordinateSource": "https://www.openstreetmap.org/way/1500211305"
+    },
+    {
+      "id": "consultorio-local",
+      "name": "Consultorio local",
+      "category": "Servicios",
+      "description": "Centro de atención primaria del municipio. Comparte el edificio de C/ Pósito con otros servicios públicos.",
+      "address": "C/ Pósito, s/n, 16779 Belmontejo",
+      "mapsUrl": "https://maps.google.com/?q=Consultorio+local+de+Belmontejo,+Calle+Pósito,+5",
+      "sourceLabel": "Servicio de Salud de Castilla-La Mancha",
+      "sourceHref": "https://sanidad.castillalamancha.es/ciudadanos/centros/belmontejo",
+      "mapIcon": "health",
+      "latitude": 39.8210581,
+      "longitude": -2.3452782,
+      "coordinateSource": "https://www.openstreetmap.org/way/1500211305"
+    },
+    {
+      "id": "fuente-de-la-lobera",
+      "name": "Fuente de La Lobera",
+      "category": "Naturaleza",
+      "description": "Una de las fuentes del entorno cercano que forma parte del paisaje y de la vida cotidiana del municipio.",
+      "address": "Entorno rural de Belmontejo",
+      "mapsQuery": "Fuente de La Lobera, Belmontejo, Cuenca",
+      "mapIcon": "nature"
+    },
+    {
+      "id": "fuente-de-abajo",
+      "name": "Fuente de Abajo",
+      "category": "Naturaleza",
+      "description": "Un lugar tradicional del municipio para acercarse al paisaje de Belmontejo.",
+      "address": "Belmontejo, Cuenca",
+      "mapsQuery": "Fuente de Abajo, Belmontejo, Cuenca",
+      "mapIcon": "nature"
+    },
+    {
+      "id": "necropolis-visigoda",
+      "name": "Necrópolis visigoda",
+      "category": "Patrimonio",
+      "description": "Yacimiento altomedieval con sepulturas excavadas en la roca arenisca, situado en el entorno del río Belvís.",
+      "address": "Entorno rural de Belmontejo",
+      "mapsQuery": "Necrópolis visigoda de Belmontejo, Cuenca",
+      "detailHref": "/patrimonio/necropolis-visigoda/",
+      "mapIcon": "heritage"
+    },
+    {
+      "id": "senda-molino-abajo",
+      "name": "Senda del Molino de Abajo",
+      "category": "Naturaleza",
+      "description": "Un camino del entorno local para recorrer con calma los campos y paisajes próximos al municipio.",
+      "address": "Entorno rural de Belmontejo",
+      "mapsQuery": "Senda del Molino de Abajo, Belmontejo, Cuenca",
+      "mapIcon": "nature"
+    },
+    {
+      "id": "bar-rosi",
+      "name": "Bar Rosi",
+      "category": "Servicios",
+      "description": "Bar local para hacer una parada durante la visita. Conviene confirmar horarios antes de desplazarse.",
+      "address": "C. de D. Francisco Argiles, 12, 16779 Belmontejo",
+      "mapsQuery": "Bar Rosi, C. de D. Francisco Argiles, 12, Belmontejo, Cuenca",
+      "sourceLabel": "Directorio local consultado",
+      "sourceHref": "https://es.cybo.com/ES/belmontejo/restaurantes/",
+      "mapIcon": "bar",
+      "latitude": 39.8220664,
+      "longitude": -2.3446331,
+      "coordinateSource": "https://www.infopiniones.es/bares-y-cafeterias/bar-rosi/"
+    },
+    {
+      "id": "piscina-municipal",
+      "name": "Piscina municipal",
+      "category": "Servicios",
+      "description": "Instalación municipal para el ocio y el baño durante la temporada de apertura.",
+      "address": "Belmontejo, Cuenca",
+      "mapsQuery": "Piscina municipal, Belmontejo, Cuenca",
+      "sourceLabel": "Aviso municipal sobre la piscina",
+      "sourceHref": "https://www.bandomovil.com/belmontejo",
+      "mapIcon": "pool",
+      "latitude": 39.8211,
+      "longitude": -2.3490266,
+      "coordinateSource": "https://www.openstreetmap.org/way/998233833"
+    },
+    {
+      "id": "farmacia",
+      "name": "Farmacia de Belmontejo",
+      "category": "Servicios",
+      "description": "Farmacia local. Consulta los horarios vigentes antes de acudir, especialmente en festivos.",
+      "address": "Cam. Vega, 7, 16779 Belmontejo",
+      "mapsQuery": "Farmacia Belmontejo, Cam. Vega, 7, Belmontejo, Cuenca",
+      "mapsUrl": "https://maps.app.goo.gl/VDkxPqtxA8Nnt3MP7?g_st=ic",
+      "sourceLabel": "Directorio farmacéutico consultado",
+      "sourceHref": "https://www.farmacias.es/cuenca/belmontejo",
+      "mapIcon": "pharmacy",
+      "latitude": 39.8206469,
+      "longitude": -2.3462139,
+      "coordinateSource": "https://maps.app.goo.gl/VDkxPqtxA8Nnt3MP7?g_st=ic"
+    },
+    {
+      "id": "colegio-clementino-escribano",
+      "name": "Colegio Público Clementino Escribano",
+      "category": "Educación",
+      "description": "Centro educativo del municipio. La denominación y la ubicación deben mantenerse revisadas si cambia la organización escolar.",
+      "address": "Belmontejo, Cuenca",
+      "mapsQuery": "Colegio Público Clementino Escribano, Belmontejo, Cuenca",
+      "sourceLabel": "Referencia administrativa consultada",
+      "sourceHref": "https://www.oarcuenca.es/export/sites/default/oagtr/resources/BOP/2014-04-07-firmado.pdf",
+      "mapIcon": "school",
+      "latitude": 39.8201758,
+      "longitude": -2.345281,
+      "mapsUrl": "https://maps.app.goo.gl/mz7KcKDzo9ujU3TY9?g_st=ic",
+      "coordinateSource": "https://maps.app.goo.gl/mz7KcKDzo9ujU3TY9?g_st=ic"
+    },
+    {
+      "id": "punto-reciclaje",
+      "name": "Punto de reciclaje",
+      "category": "Reciclaje",
+      "description": "Punto de recogida de residuos y reciclaje del municipio. Consulta las indicaciones locales para saber qué residuos admite.",
+      "address": "Belmontejo, Cuenca",
+      "mapsQuery": "Punto limpio, Belmontejo, Cuenca",
+      "mapIcon": "recycling",
+      "latitude": 39.8314742,
+      "longitude": -2.3374952,
+      "mapsUrl": "https://maps.app.goo.gl/2taiUXccw3zZ6d8X6?g_st=ic",
+      "coordinateSource": "https://maps.app.goo.gl/2taiUXccw3zZ6d8X6?g_st=ic"
+    }
+  ]
+}

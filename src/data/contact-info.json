@@ -1,7 +1,7 @@
 {
   "entity": {
     "name": "Ayuntamiento de Belmontejo",
-    "domain": "https://ayuntamiento-de-belmontejo.vercel.app"
+    "domain": "https://belmontejo.conquense.dev"
   },
   "contact": {
     "phones": [
@@ -20,9 +20,7 @@
         "address": "alcaldia@belmontejo.es",
         "isPrimary": true
       }
-    ],
-    "formSender": "alcaldia@belmontejo.es",
-    "formRecipient": "rafaelgarcia1985@hotmail.com"
+    ]
   },
   "offices": [
     {
@@ -33,8 +31,8 @@
       "region": "Cuenca",
       "postalCode": "16779",
       "coordinates": {
-        "latitude": 39.82196387154136,
-        "longitude": -2.3477586732267373
+        "latitude": 39.8210581,
+        "longitude": -2.3452782
       },
       "mapsUrl": "https://maps.app.goo.gl/6uVfjtU9YSU8ubnAA",
       "isPrimary": true

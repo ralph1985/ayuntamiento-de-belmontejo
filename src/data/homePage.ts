@@ -33,6 +33,13 @@ export interface HomeSectionHeading {
 export interface HomeUpdatesContent extends HomeSectionHeading {
   buttonLabel: string;
   buttonHref: string;
+  bandosButtonLabel: string;
+  bandosButtonHref: string;
+}
+
+export interface HomeInstagramContent extends HomeSectionHeading {
+  buttonLabel: string;
+  buttonHref: string;
 }
 
 export interface HomeCtaContent {
@@ -50,6 +57,7 @@ export interface HomePageContent {
   services: IconBulletItem[];
   villageStory: VillageStoryContent;
   updates: HomeUpdatesContent;
+  instagram: HomeInstagramContent;
   community: HomeSectionHeading;
   cta: HomeCtaContent;
 }

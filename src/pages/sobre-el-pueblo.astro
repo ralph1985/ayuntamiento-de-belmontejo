@@ -7,24 +7,23 @@ import Landing from '@components/sections/Landing.astro';
 import FAQ from '@components/sections/FAQ.astro';
 import GoogleMap from '@components/integrations/GoogleMap.astro';
 import Button from '@components/ui/Button.astro';
+import VillageFeature from '@components/sections/VillageFeature.astro';
 import { aboutVillage } from '@data/aboutVillage';
+import { homePage } from '@data/homePage';
 
-// Optimize our landing image and pass it as props to the BaseLayout (for preloading) and Landing (for rendering)
-import landingImage from '@assets/images/vista-aerea-2.jpg'; // <-- THE PATH TO THE ASSET YOU WANT TO PRELOAD - The asset must live in src
-import { getImage } from 'astro:assets';
-const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
+import landingImage from '@data/landingImage';
 ---
 
 <BaseLayout
   title={aboutVillage.pageTitle}
   description={aboutVillage.pageDescription}
-  preloadedImage={optimizedImage}
+  preloadedImage={landingImage}
 >
   <!-- ============================================ -->
   <!--                    LANDING                   -->
   <!-- ============================================ -->
 
-  <Landing title={aboutVillage.landingTitle} image={optimizedImage}>
+  <Landing title={aboutVillage.landingTitle} image={landingImage}>
     <p>{aboutVillage.landingIntro}</p>
   </Landing>
 
@@ -32,8 +31,8 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
   <!--                 Side By Side                 -->
   <!-- ============================================ -->
 
-  <section id="sbs">
-    <div class="cs-container">
+  <section id="historia">
+    <div class="site-container site-container--wide">
       <!-- Left Image Section -->
       <div class="cs-left">
         <picture class="cs-picture cs-picture1">
@@ -46,7 +45,6 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
             srcset={aboutVillage.overviewImages[0].desktopSrc}
           />
           <img
-            aria-hidden="true"
             decoding="async"
             src={aboutVillage.overviewImages[0].desktopSrc}
             alt={aboutVillage.overviewImages[0].alt}
@@ -54,6 +52,21 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
             width="400"
             height="563"
           />
+          {
+            aboutVillage.overviewImages[0].credit &&
+            aboutVillage.overviewImages[0].creditHref ? (
+              <span class="image-credit">
+                Imagen:{' '}
+                <a
+                  href={aboutVillage.overviewImages[0].creditHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {aboutVillage.overviewImages[0].credit}
+                </a>
+              </span>
+            ) : null
+          }
         </picture>
         <picture class="cs-picture cs-picture2">
           <source
@@ -65,7 +78,6 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
             srcset={aboutVillage.overviewImages[1].desktopSrc}
           />
           <img
-            aria-hidden="true"
             decoding="async"
             src={aboutVillage.overviewImages[1].desktopSrc}
             alt={aboutVillage.overviewImages[1].alt}
@@ -107,11 +119,40 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
   </section>
 
   <!-- ============================================ -->
+  <!--                Memoria local                 -->
+  <!-- ============================================ -->
+
+  <section id="memoria-local" aria-labelledby="memoria-local-title">
+    <div class="site-container site-container--wide">
+      <div class="cs-content">
+        <span class="cs-topper">{aboutVillage.memoryVideoEyebrow}</span>
+        <h2 id="memoria-local-title" class="cs-title">
+          {aboutVillage.memoryVideoTitle}
+        </h2>
+        <p class="cs-text">{aboutVillage.memoryVideoDescription}</p>
+      </div>
+      <div class="cs-video-wrapper">
+        <iframe
+          src={aboutVillage.memoryVideoUrl}
+          width="400"
+          height="300"
+          loading="lazy"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title={aboutVillage.memoryVideoTitleAttribute}></iframe>
+      </div>
+    </div>
+  </section>
+
+  {aboutVillage.features.map(feature => <VillageFeature {...feature} />)}
+
+  <!-- ============================================ -->
   <!--                 Vista Aérea                  -->
   <!-- ============================================ -->
 
   <section id="vista-aerea">
-    <div class="cs-container">
+    <div class="site-container site-container--wide">
       <div class="cs-content">
         <span class="cs-topper">{aboutVillage.videoEyebrow}</span>
         <h2 class="cs-title">{aboutVillage.videoTitle}</h2>
@@ -122,6 +163,7 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
           src={aboutVillage.videoUrl}
           width="400"
           height="300"
+          loading="lazy"
           frameborder="0"
           allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
           referrerpolicy="strict-origin-when-cross-origin"
@@ -140,8 +182,8 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
     description={aboutVillage.mapDescription}
   />
 
-  <FAQ />
-  <CTA />
+  <FAQ id="about" />
+  <CTA {...homePage.cta} />
 </BaseLayout>
 
 <style lang="less">

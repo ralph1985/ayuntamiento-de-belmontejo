@@ -6,23 +6,22 @@ import CTA from '@components/sections/CTA.astro';
 import Landing from '@components/sections/Landing.astro';
 import Button from '@components/ui/Button.astro';
 import { projects } from '@data/projects';
+import { homePage } from '@data/homePage';
 
 // Optimize our landing image and pass it as props to the BaseLayout (for preloading) and Landing (for rendering)
-import landingImage from '@assets/images/vista-aerea-2.jpg'; // <-- THE PATH TO THE ASSET YOU WANT TO PRELOAD - The asset must live in src
-import { getImage } from 'astro:assets';
-const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
+import landingImage from '@data/landingImage';
 ---
 
 <BaseLayout
   title="Proyectos - Ayuntamiento de Belmontejo"
   description="Consulta los proyectos e iniciativas del Ayuntamiento de Belmontejo para mejorar el municipio."
-  preloadedImage={optimizedImage}
+  preloadedImage={landingImage}
 >
   <!-- ============================================ -->
   <!--                    LANDING                   -->
   <!-- ============================================ -->
 
-  <Landing title="Proyectos" image={optimizedImage}>
+  <Landing title="Proyectos" image={landingImage}>
     <p>
       Consulta los proyectos e iniciativas publicados por el Ayuntamiento de
       Belmontejo.
@@ -30,15 +29,15 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
   </Landing>
 
   <section class="projects-index" aria-labelledby="projects-index-title">
-    <div class="projects-index__inner">
+    <div class="site-container site-container--wide projects-index__inner">
       <div class="projects-index__heading">
         <span class="cs-topper">En marcha</span>
         <h2 id="projects-index-title">
-          Dos actuaciones para el futuro del pueblo
+          Seis actuaciones para el futuro del pueblo
         </h2>
         <p>
-          Conoce dos proyectos que amplían la oferta turística y deportiva de
-          Belmontejo.
+          Conoce las actuaciones que están transformando los servicios, la vida
+          local, la cultura y las oportunidades de Belmontejo.
         </p>
       </div>
 
@@ -46,23 +45,33 @@ const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
         {
           projects.map(project => (
             <article class="project-card">
-              <span class="project-card__number">{project.number}</span>
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <Button
-                href={`/proyectos/${project.slug}`}
-                variant="secondary"
-                size="sm"
-              >
-                Ver proyecto
-              </Button>
+              <img
+                class="project-card__image"
+                src={project.imageSrc}
+                alt={project.imageAlt}
+                loading="lazy"
+              />
+              <div class="project-card__content">
+                <span class="project-card__number">
+                  {project.number} · {project.eyebrow}
+                </span>
+                <h3>{project.title}</h3>
+                <p>{project.summary}</p>
+                <Button
+                  href={`/proyectos/${project.slug}`}
+                  variant="secondary"
+                  size="sm"
+                >
+                  Conocer la actuación
+                </Button>
+              </div>
             </article>
           ))
         }
       </div>
     </div>
   </section>
-  <CTA />
+  <CTA {...homePage.cta} />
 </BaseLayout>
 
 <style lang="less">

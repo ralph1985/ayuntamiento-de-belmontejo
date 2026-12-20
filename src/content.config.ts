@@ -1,7 +1,7 @@
 import { z, defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Every collection must reflect Decap's config.yml collection schema
+// Every collection must reflect the shape of the editorial content files.
 // In order to be able to optimize images with Astro built-in compoments, like <Image />, we first must use this image helper
 // Doc: https://docs.astro.build/en/guides/images/#images-in-content-collections
 
@@ -16,9 +16,12 @@ const newsCollection = defineCollection({
       description: z.string(),
       author: z.string(),
       date: z.date(),
-      image: image(),
-      imageAlt: z.string(),
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      imageCredit: z.string().optional(),
+      imageCreditHref: z.string().url().optional(),
       isFeatured: z.boolean().optional().default(false),
+      featuredUntil: z.date().optional(),
     }),
 });
 
@@ -42,6 +45,12 @@ const bandosCollection = defineCollection({
       guid: z.string(),
       link: z.string(),
       isFeatured: z.boolean().optional().default(false),
+      featuredUntil: z.date().optional(),
+      isUsefulForGuide: z.boolean().optional().default(false),
+      guideDecisionSource: z
+        .enum(['codex', 'fallback'])
+        .optional()
+        .default('fallback'),
     }),
 });
 

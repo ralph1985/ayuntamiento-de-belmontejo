@@ -2,14 +2,14 @@
 @media only screen and (min-width: 0em) {
   #cta {
     margin-top: 0;
-    padding: clamp(4rem, 8vw, 7rem) 1rem;
+    padding-block: clamp(4rem, 8vw, 7rem);
     position: relative;
 
     &:before {
       content: "";
       width: 100%;
       height: 100%;
-      background: #17303a;
+      background: var(--color-surface-inverse);
       opacity: 0.88;
       display: block;
       position: absolute;
@@ -18,7 +18,7 @@
       z-index: -1;
     }
 
-    .container {
+    .site-container {
       text-align: center;
     }
 
@@ -28,7 +28,7 @@
       line-height: 1.05;
       text-align: center;
       margin-bottom: 1rem;
-      color: var(--text-white);
+      color: var(--color-text-inverse);
       position: relative;
     }
 
@@ -38,7 +38,7 @@
       max-width: (598/16rem);
       margin: auto;
       margin-bottom: 2rem;
-      color: var(--text-white);
+      color: var(--color-text-inverse);
       opacity: 1;
     }
   }
@@ -47,7 +47,7 @@
 /* Small Desktop */
 @media only screen and (min-width: 64em) {
   #cta {
-    padding: clamp(5rem, 10vw, 9rem) 1rem;
+    padding-block: clamp(5rem, 10vw, 9rem);
   }
 }
 
@@ -59,7 +59,7 @@
 
     &:before {
       display: block;
-      background: #17303a;
+      background: var(--color-surface-inverse);
       opacity: 0.88;
     }
 
@@ -68,23 +68,12 @@
       display: none;
     }
 
-    .container {
-      width: min(100%, 42rem);
-      margin: auto;
+    .site-container {
+      width: min(calc(100% - (var(--container-gutter) * 2)), 42rem);
     }
   }
 }
 
 /* Dark Mode */
 @media only screen and (min-width: 0em) {
-  body.dark-mode {
-    #cta {
-      &:after {
-        display: none;
-      }
-      &:before {
-        background-color: var(--background-main);
-      }
-    }
-  }
 }

@@ -1,0 +1,434 @@
+.discover-intro {
+  padding: var(--section-padding);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+
+  .cs-title {
+    max-width: 38rem;
+    margin: 0.75rem auto 1rem;
+  }
+
+  .cs-text {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+}
+
+.discover-map-section,
+.discover-places {
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
+}
+
+.discover-map-section {
+  background: var(--color-bg-subtle);
+}
+
+.discover-map-section__heading,
+.discover-places__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+  }
+}
+
+.discover-map-section__link,
+.place-card__actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.discover-map-wrapper {
+  position: relative;
+  min-height: 30rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.discover-map {
+  display: block;
+  min-height: 30rem;
+  z-index: 0;
+  border: 0;
+
+  :global(.leaflet-control-zoom) {
+    margin: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+  }
+
+  :global(.leaflet-control-zoom a) {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 0;
+    font-size: 1.35rem;
+    line-height: 2.1rem;
+  }
+
+  :global(.leaflet-control-zoom a + a) {
+    border-top: 1px solid var(--color-border);
+  }
+
+  :global(.map-style-control) {
+    margin: 1rem;
+  }
+
+  :global(.map-style-toggle) {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.7rem;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  :global(.map-style-toggle:hover) {
+    background: var(--color-bg-subtle);
+  }
+
+  :global(.leaflet-popup-content-wrapper),
+  :global(.leaflet-popup-tip) {
+    color: var(--color-text);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  :global(.leaflet-popup-content) {
+    min-width: min(15rem, 56vw);
+    margin: 0;
+    padding: 1rem;
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1rem;
+    }
+
+    p {
+      margin: 0.35rem 0;
+      color: var(--color-text-muted);
+      font-size: 0.875rem;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--color-link);
+      font-weight: 700;
+    }
+  }
+
+  :global(.leaflet-popup-close-button) {
+    color: var(--color-text-muted);
+    font-size: 1.25rem;
+  }
+}
+
+.discover-map-status {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 500;
+  max-width: min(28rem, calc(100% - 1.5rem));
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.8125rem;
+
+  &.is-error {
+    color: var(--color-danger);
+  }
+
+  &:empty {
+    display: none;
+  }
+}
+
+:global(.place-map-icon-wrap) {
+  width: 3rem !important;
+  height: 3rem !important;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+:global(.place-map-icon) {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  padding: 0;
+  color: var(--color-on-action);
+  background: var(--color-action);
+  border: 3px solid var(--color-surface);
+  border-radius: 50% 50% 50% 0;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  font: inherit;
+  margin: 0 auto;
+  transform: rotate(-45deg);
+
+  > svg {
+    width: 1.45rem;
+    height: 1.45rem;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transform: rotate(45deg);
+  }
+}
+
+:global(.leaflet-tooltip.place-map-tooltip-container) {
+  display: block;
+  width: min(16rem, 72vw);
+  box-sizing: border-box;
+  padding: 0;
+  color: #101817;
+  background: var(--color-surface);
+  border: 2px solid var(--color-action);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+:global(.place-map-tooltip) {
+  display: block;
+  padding: 0.35rem 0.55rem;
+  color: #101817;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+:global([data-theme="dark"]) :global(.place-map-tooltip-container),
+:global([data-theme="dark"]) :global(.place-map-tooltip) {
+  color: var(--color-text-inverse);
+}
+
+:global(.place-map-tooltip-container--heritage) {
+  border-color: var(--color-accent);
+}
+
+:global(.place-map-tooltip-container--pool),
+:global(.place-map-tooltip-container--nature) {
+  border-color: var(--color-territory-strong);
+}
+
+:global(.place-map-tooltip-container--civic) {
+  border-color: var(--color-link);
+}
+
+:global(.place-map-tooltip-container--health) {
+  border-color: var(--color-link);
+}
+
+:global(.place-map-icon--heritage) {
+  background: var(--color-accent);
+}
+
+:global(.place-map-icon--pool),
+:global(.place-map-icon--nature) {
+  background: var(--color-territory-surface);
+}
+
+:global(.place-map-icon--pharmacy),
+:global(.place-map-icon--civic) {
+  background: var(--color-link);
+}
+
+:global(.place-map-icon--recycling) {
+  background: var(--color-success);
+}
+
+:global(.place-map-icon--health) {
+  background: var(--color-link);
+}
+
+.discover-places__summary {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+.discover-filters {
+  display: flex;
+  align-items: end;
+  gap: 0.75rem 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+
+  label {
+    display: grid;
+    gap: 0.35rem;
+    color: var(--color-text);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  select {
+    min-width: 14rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.75rem;
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font: inherit;
+  }
+}
+
+.discover-filters__clear {
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-link);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 700;
+}
+
+.discover-places__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.place-card {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.place-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 17rem;
+  padding: 1.25rem;
+
+  h3 {
+    margin: 0.4rem 0 0.6rem;
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  > p:not(.place-card__category):not(.place-card__address):not(
+      .place-card__source
+    ) {
+    color: var(--color-text-muted);
+  }
+}
+
+.place-card__category {
+  margin: 0;
+  color: var(--color-territory-strong);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.place-card__address {
+  margin-top: 0.75rem;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.place-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.place-card__source {
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.discover-empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 900px) {
+  .discover-places__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .discover-map-section__heading,
+  .discover-places__heading {
+    display: block;
+  }
+
+  .discover-map-section__link {
+    margin-top: 1rem;
+  }
+
+  .discover-filters {
+    align-items: stretch;
+    flex-direction: column;
+
+    select {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+
+  .discover-places__grid {
+    grid-template-columns: 1fr;
+  }
+
+  :global(.leaflet-tooltip.place-map-tooltip-container) {
+    width: min(10rem, 42vw);
+  }
+
+  .place-map-tooltip {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.7rem;
+  }
+}

@@ -6,10 +6,7 @@ import contactInfo from '@js/contact';
 import Landing from '@components/sections/Landing.astro';
 import Button from '@components/ui/Button.astro';
 
-// Optimize our landing image and pass it as props to the BaseLayout (for preloading) and Landing (for rendering)
-import landingImage from '@assets/images/vista-aerea-2.jpg'; // <-- THE PATH TO THE ASSET YOU WANT TO PRELOAD - The asset must live in src
-import { getImage } from 'astro:assets';
-const optimizedImage = await getImage({ src: landingImage, format: 'avif' });
+import landingImage from '@data/landingImage';
 const contactPageTitle = `Contacto - ${contactInfo.entity.name}`;
 const contactPageDescription = `Ponte en contacto con el ${contactInfo.entity.name}. Información de contacto actualizada, direcciones y formulario para consultas ciudadanas.`;
 const NAME_MAX_LENGTH = 120;
@@ -19,6 +16,7 @@ const SUBJECT_MAX_LENGTH = 150;
 const MESSAGE_MAX_LENGTH = 1000;
 const phones = contactInfo.contact?.phones ?? [];
 const emails = contactInfo.contact?.emails ?? [];
+const contactEmail = emails[0]?.address ?? 'alcaldia@belmontejo.es';
 const offices = (contactInfo.offices ?? []).map(office => ({
   ...office,
   lines: [
@@ -33,13 +31,13 @@ const privacyContactEmail = emails[0]?.address ?? '';
 <BaseLayout
   title={contactPageTitle}
   description={contactPageDescription}
-  preloadedImage={optimizedImage}
+  preloadedImage={landingImage}
 >
   <!-- ============================================ -->
   <!--                    LANDING                   -->
   <!-- ============================================ -->
 
-  <Landing title="Contacto" image={optimizedImage}>
+  <Landing title="Contacto" image={landingImage}>
     <p>
       Ponte en contacto con el {contactInfo.entity.name} para consultas, sugerencias
       y trámites municipales.
@@ -51,17 +49,18 @@ const privacyContactEmail = emails[0]?.address ?? '';
   <!-- ============================================ -->
 
   <section id="cs-contact">
-    <div class="cs-container">
+    <div class="site-container site-container--wide">
       <form
         id="cs-form"
         name="Contact Form"
-        method="post"
+        method="get"
         novalidate
         data-name-max-length={NAME_MAX_LENGTH}
         data-email-max-length={EMAIL_MAX_LENGTH}
         data-phone-max-length={PHONE_MAX_LENGTH}
         data-subject-max-length={SUBJECT_MAX_LENGTH}
         data-message-max-length={MESSAGE_MAX_LENGTH}
+        data-contact-email={contactEmail}
       >
         <div class="cs-content">
           <span class="cs-topper">Contacto</span>
@@ -173,23 +172,6 @@ const privacyContactEmail = emails[0]?.address ?? '';
             data-field-error="message"
             aria-live="polite"></span>
         </label>
-        <label class="cs-checkbox" data-field="privacyConsent">
-          <input
-            type="checkbox"
-            id="privacy-consent"
-            name="privacyConsent"
-            required
-            data-field-input="privacyConsent"
-          />
-          <span>
-            He leído y acepto la
-            <a href="/politica-de-privacidad">Política de Privacidad</a>.
-          </span>
-          <span
-            class="cs-field-error"
-            data-field-error="privacyConsent"
-            aria-live="polite"></span>
-        </label>
         <Button type="submit">Enviar mensaje</Button>
         <p
           class="cs-form-status"
@@ -198,10 +180,24 @@ const privacyContactEmail = emails[0]?.address ?? '';
           role="status"
         >
         </p>
+        <div class="cs-mailto-fallback" data-mailto-fallback hidden>
+          <p>
+            Se ha preparado un correo en tu aplicación de correo. Si no se abre,
+            escribe directamente{' '}
+            <a data-contact-email-link href={`mailto:${contactEmail}`}>
+              {contactEmail}
+            </a>.
+          </p>
+          <Button type="button" variant="secondary" size="sm" data-copy-email>
+            Copiar correo
+          </Button>
+          <span class="cs-copy-status" data-copy-status aria-live="polite"
+          ></span>
+        </div>
         <p class="cs-legal-notice">
-          Responsable: {contactInfo.entity.name}. Finalidad: tramitar tu
-          consulta y facilitarte una respuesta. Derechos: acceso, rectificación,
-          supresión, oposición y demás previstos en la
+          Responsable: {contactInfo.entity.name}. El formulario prepara un
+          correo en tu dispositivo; esta web no recibe ni almacena sus datos.
+          Consulta tus derechos y el resto de información en la{' '}
           <a href="/politica-de-privacidad">Política de Privacidad</a>
           {
             privacyContactEmail && (
@@ -243,7 +239,12 @@ const privacyContactEmail = emails[0]?.address ?? '';
             <>
               <span class="cs-header">{office.label}</span>
               {office.mapsUrl ? (
-                <a class="cs-link" href={office.mapsUrl}>
+                <a
+                  class="cs-link"
+                  href={office.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {office.lines.map((line, index) => {
                     const isLastLine = index === office.lines.length - 1;
 
@@ -281,16 +282,16 @@ const privacyContactEmail = emails[0]?.address ?? '';
         <picture class="cs-bg-picture">
           <source
             media="(min-width: 601px)"
-            srcset="/assets/images/skyscraper.jpg"
+            srcset="/assets/images/belmontejo-patrimonio.webp"
           />
           <img
             aria-hidden="true"
             decoding="async"
-            src="/assets/images/skyscraper.jpg"
-            alt="building"
+            src="/assets/images/belmontejo-patrimonio.webp"
+            alt="Vista de Belmontejo y su iglesia"
             loading="lazy"
-            width="2500"
-            height="1667"
+            width="823"
+            height="463"
           />
         </picture>
       </div>
@@ -299,326 +300,15 @@ const privacyContactEmail = emails[0]?.address ?? '';
 </BaseLayout>
 
 <script>
-  type FormStatus = 'idle' | 'pending' | 'success' | 'error';
-  type FormValues = {
-    name: string;
-    email: string;
-    phone: string;
-    subject: string;
-    message: string;
-    privacyConsent: boolean;
-  };
-  type FieldName = keyof FormValues;
-  type ValidationError = { field: FieldName; message: string };
-  /* eslint-disable no-unused-vars */
-  type Grecaptcha = {
-    ready: (callback: () => void) => void;
-    execute: (
-      siteKey: string,
-      options: {
-        action: string;
-      }
-    ) => Promise<string>;
-  };
-  type RecaptchaWindow = Window & { grecaptcha?: Grecaptcha };
-  /* eslint-enable no-unused-vars */
-  const RECAPTCHA_SITE_KEY = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const isRecaptchaConfigured = Boolean(RECAPTCHA_SITE_KEY);
-  let recaptchaReadyPromise: Promise<Grecaptcha> | null = null;
-
-  const getStatusMessage = (variant: FormStatus): string => {
-    switch (variant) {
-      case 'pending':
-        return 'Enviando tu mensaje...';
-      case 'success':
-        return '¡Gracias! Hemos recibido tu mensaje y te responderemos pronto.';
-      case 'error':
-        return 'No se ha podido enviar el mensaje. Inténtalo de nuevo.';
-      default:
-        return '';
-    }
-  };
-
-  const updateStatus = (
-    element: HTMLElement | null,
-    variant: FormStatus,
-    customMessage?: string
-  ) => {
-    if (!element) return;
-    element.dataset.status = variant;
-    element.textContent = customMessage ?? getStatusMessage(variant);
-  };
-
-  const extractFormValues = (form: HTMLFormElement): FormValues => {
-    const formData = new FormData(form);
-    const getValue = (field: string) =>
-      (formData.get(field)?.toString() ?? '').trim();
-
-    return {
-      name: getValue('name'),
-      email: getValue('email'),
-      phone: getValue('phone'),
-      subject: getValue('subject'),
-      message: getValue('message'),
-      privacyConsent: formData.get('privacyConsent') === 'on',
-    };
-  };
-
-  const validateFormValues = (
-    values: FormValues,
-    limits: {
-      name: number;
-      email: number;
-      phone: number;
-      subject: number;
-      message: number;
-    }
-  ): { success: true } | { success: false; errors: ValidationError[] } => {
-    const errors: ValidationError[] = [];
-
-    if (!values.name) {
-      errors.push({
-        field: 'name',
-        message: 'El nombre es obligatorio.',
-      });
-    }
-
-    if (limits.name > 0 && values.name.length > limits.name) {
-      errors.push({
-        field: 'name',
-        message: `El nombre no puede superar los ${limits.name} caracteres.`,
-      });
-    }
-
-    const hasEmail = Boolean(values.email);
-    const hasPhone = Boolean(values.phone);
-
-    if (!hasEmail && !hasPhone) {
-      errors.push({
-        field: 'email',
-        message: 'Indica un correo o déjalo en blanco si prefieres teléfono.',
-      });
-      errors.push({
-        field: 'phone',
-        message: 'Indica un teléfono o deja el campo vacío si usas correo.',
-      });
-    }
-
-    if (hasEmail && !EMAIL_REGEX.test(values.email)) {
-      errors.push({
-        field: 'email',
-        message: 'Correo electrónico inválido.',
-      });
-    }
-
-    if (limits.email > 0 && values.email.length > limits.email) {
-      errors.push({
-        field: 'email',
-        message: `El correo electrónico no puede superar los ${limits.email} caracteres.`,
-      });
-    }
-
-    if (!values.subject) {
-      errors.push({
-        field: 'subject',
-        message: 'El asunto es obligatorio.',
-      });
-    }
-
-    if (limits.subject > 0 && values.subject.length > limits.subject) {
-      errors.push({
-        field: 'subject',
-        message: `El asunto no puede superar los ${limits.subject} caracteres.`,
-      });
-    }
-
-    if (!values.message) {
-      errors.push({
-        field: 'message',
-        message: 'Escribe tu mensaje.',
-      });
-    }
-
-    if (limits.message > 0 && values.message.length > limits.message) {
-      errors.push({
-        field: 'message',
-        message: `El mensaje no puede superar los ${limits.message} caracteres.`,
-      });
-    }
-
-    if (limits.phone > 0 && values.phone.length > limits.phone) {
-      errors.push({
-        field: 'phone',
-        message: `El teléfono no puede superar los ${limits.phone} caracteres.`,
-      });
-    }
-
-    if (!values.privacyConsent) {
-      errors.push({
-        field: 'privacyConsent',
-        message: 'Debes aceptar la política de privacidad para continuar.',
-      });
-    }
-
-    if (errors.length > 0) {
-      return { success: false, errors };
-    }
-
-    return { success: true };
-  };
-
-  const toJsonPayload = (values: FormValues, recaptchaToken: string) => ({
-    ...values,
-    recaptchaToken,
-  });
-
-  const mountCharacterCounter = (
-    field: HTMLTextAreaElement | null,
-    counter: HTMLElement | null,
-    messageMaxLength: number
-  ): (() => void) | null => {
-    if (!field || !counter || !messageMaxLength) return null;
-
-    const updateCounter = () => {
-      const remaining = Math.max(messageMaxLength - field.value.length, 0);
-      counter.textContent = `${remaining} caracteres restantes`;
-    };
-
-    field.addEventListener('input', updateCounter);
-    updateCounter();
-
-    return updateCounter;
-  };
-
-  const setFieldError = (
-    form: HTMLFormElement,
-    field: FieldName,
-    message?: string
-  ) => {
-    const errorElement = form.querySelector(
-      `[data-field-error="${field}"]`
-    ) as HTMLElement | null;
-    const fieldInput = form.querySelector(`[data-field-input="${field}"]`) as
-      | HTMLInputElement
-      | HTMLTextAreaElement
-      | null;
-
-    if (errorElement) {
-      errorElement.textContent = message ?? '';
-    }
-
-    if (fieldInput) {
-      if (message) {
-        fieldInput.classList.add('is-invalid');
-        fieldInput.setAttribute('aria-invalid', 'true');
-      } else {
-        fieldInput.classList.remove('is-invalid');
-        fieldInput.removeAttribute('aria-invalid');
-      }
-    }
-  };
-
-  const clearAllFieldErrors = (form: HTMLFormElement) => {
-    (
-      [
-        'name',
-        'email',
-        'phone',
-        'subject',
-        'message',
-        'privacyConsent',
-      ] as FieldName[]
-    ).forEach(field => setFieldError(form, field));
-  };
-
-  const ensureRecaptchaReady = (): Promise<Grecaptcha> => {
-    if (!isRecaptchaConfigured) {
-      return Promise.reject(
-        new Error(
-          'No se ha configurado reCAPTCHA. Contacta con el equipo técnico.'
-        )
-      );
-    }
-
-    if (recaptchaReadyPromise) {
-      return recaptchaReadyPromise;
-    }
-
-    recaptchaReadyPromise = new Promise((resolve, reject) => {
-      const start = Date.now();
-
-      const injectScript = () => {
-        if (document.querySelector('script[data-recaptcha-script="true"]')) {
-          return;
-        }
-
-        const script = document.createElement('script');
-        script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
-        script.async = true;
-        script.defer = true;
-        script.dataset.recaptchaScript = 'true';
-        script.onerror = () => {
-          recaptchaReadyPromise = null;
-          reject(
-            new Error(
-              'No se pudo cargar el servicio reCAPTCHA. Recarga la página e inténtalo de nuevo.'
-            )
-          );
-        };
-        document.head.appendChild(script);
-      };
-
-      const waitForReady = () => {
-        const grecaptcha = (window as RecaptchaWindow).grecaptcha;
-
-        if (grecaptcha?.ready) {
-          grecaptcha.ready(() => resolve(grecaptcha));
-          return;
-        }
-
-        if (Date.now() - start > 10000) {
-          recaptchaReadyPromise = null;
-          reject(
-            new Error(
-              'No se pudo inicializar reCAPTCHA. Recarga la página e inténtalo de nuevo.'
-            )
-          );
-          return;
-        }
-
-        injectScript();
-        window.setTimeout(waitForReady, 200);
-      };
-
-      waitForReady();
-    });
-
-    return recaptchaReadyPromise;
-  };
-
-  const requestRecaptchaToken = async (): Promise<string> => {
-    const grecaptcha = await ensureRecaptchaReady();
-    let token: string;
-
-    try {
-      token = await grecaptcha.execute(RECAPTCHA_SITE_KEY, {
-        action: 'contact_form',
-      });
-    } catch {
-      throw new Error(
-        'No se pudo validar reCAPTCHA. Refresca la página e inténtalo de nuevo.'
-      );
-    }
-
-    if (!token) {
-      throw new Error(
-        'No se pudo validar reCAPTCHA. Refresca la página e inténtalo de nuevo.'
-      );
-    }
-
-    return token;
-  };
+  import {
+    buildContactMailto,
+    clearAllFieldErrors,
+    extractFormValues,
+    mountCharacterCounter,
+    setFieldError,
+    updateStatus,
+    validateFormValues,
+  } from '@js/contact-form.helpers';
 
   const mountContactForm = () => {
     const form = document.getElementById('cs-form') as HTMLFormElement | null;
@@ -637,6 +327,16 @@ const privacyContactEmail = emails[0]?.address ?? '';
     const charCounter = form.querySelector(
       '[data-char-counter]'
     ) as HTMLElement | null;
+    const fallbackElement = form.querySelector(
+      '[data-mailto-fallback]'
+    ) as HTMLElement | null;
+    const copyEmailButton = form.querySelector(
+      '[data-copy-email]'
+    ) as HTMLButtonElement | null;
+    const copyStatus = form.querySelector(
+      '[data-copy-status]'
+    ) as HTMLElement | null;
+    const contactEmail = form.dataset.contactEmail ?? '';
     const messageMaxLength = Number(form.dataset.messageMaxLength ?? '0');
     const limits = {
       name: Number(form.dataset.nameMaxLength ?? '0'),
@@ -653,13 +353,23 @@ const privacyContactEmail = emails[0]?.address ?? '';
 
     form.dataset.enhanced = 'true';
 
-    form.addEventListener('submit', async event => {
+    copyEmailButton?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(contactEmail);
+        if (copyStatus) copyStatus.textContent = 'Correo copiado.';
+      } catch {
+        if (copyStatus) {
+          copyStatus.textContent = `Copia manualmente ${contactEmail}.`;
+        }
+      }
+    });
+
+    form.addEventListener('submit', event => {
       event.preventDefault();
 
       if (!submitButton) return;
 
       clearAllFieldErrors(form);
-      updateStatus(statusElement, 'pending');
       submitButton.disabled = true;
       submitButton.setAttribute('aria-busy', 'true');
 
@@ -678,26 +388,14 @@ const privacyContactEmail = emails[0]?.address ?? '';
           throw new Error(summaryMessage);
         }
 
-        const recaptchaToken = await requestRecaptchaToken();
-
-        const response = await fetch('/api/contacto.json', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(toJsonPayload(values, recaptchaToken)),
-        });
-
-        const result = await response.json().catch(() => ({}));
-
-        if (!response.ok || !result?.success) {
-          throw new Error(
-            result?.error ??
-              'No se pudo enviar el mensaje. Inténtalo más tarde.'
-          );
-        }
-
-        updateStatus(statusElement, 'success');
+        const mailto = buildContactMailto(contactEmail, values);
+        updateStatus(
+          statusElement,
+          'success',
+          'Se ha preparado un correo con tu consulta.'
+        );
+        if (fallbackElement) fallbackElement.hidden = false;
+        window.location.href = mailto;
         form.reset();
         resetCounter?.();
         clearAllFieldErrors(form);

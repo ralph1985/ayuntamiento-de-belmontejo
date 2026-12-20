@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { acceptCookiesBeforeNavigation } from '../../support/browser-helpers';
 
 type NavigationScenario = {
   label: string;
   expectedPath: string;
   expectedHeading: RegExp;
   startPath?: string;
-  parentLabel?: string;
 };
 
 const escapeRegex = (value: string) =>
@@ -24,6 +24,11 @@ const navigationScenarios: NavigationScenario[] = [
     expectedHeading: /Sobre Belmontejo/i,
   },
   {
+    label: 'Necrópolis visigoda',
+    expectedPath: '/patrimonio/necropolis-visigoda',
+    expectedHeading: /La necrópolis visigoda de Belmontejo/i,
+  },
+  {
     label: 'Noticias',
     expectedPath: '/noticias',
     expectedHeading: /Noticias/i,
@@ -34,16 +39,19 @@ const navigationScenarios: NavigationScenario[] = [
     expectedHeading: /Bandos/i,
   },
   {
+    label: 'Guía práctica',
+    expectedPath: '/guia-practica',
+    expectedHeading: /Guía práctica/i,
+  },
+  {
     label: 'Camping rural',
     expectedPath: '/proyectos/proyecto-1',
     expectedHeading: /Camping rural sostenible/i,
-    parentLabel: 'Proyectos',
   },
   {
     label: 'Pista de pádel',
     expectedPath: '/proyectos/proyecto-2',
     expectedHeading: /Pista de pádel/i,
-    parentLabel: 'Proyectos',
   },
   {
     label: 'Buscador',
@@ -60,24 +68,13 @@ test.describe('Navegación principal', () => {
 
       const navigation = page.locator('#cs-navigation').getByRole('navigation');
 
-      if (scenario.parentLabel) {
-        const dropdownButton = navigation.getByRole('button', {
-          name: scenario.parentLabel,
-          exact: true,
-        });
+      await navigation.getByRole('button', { name: /menú/i }).click();
 
-        await dropdownButton.focus();
-        await page.keyboard.press('Enter');
-        await expect(dropdownButton).toHaveAttribute('aria-expanded', 'true');
-
-        await navigation
-          .getByRole('link', { name: scenario.label, exact: true })
-          .click();
-      } else {
-        await navigation
-          .getByRole('link', { name: scenario.label, exact: true })
-          .click();
-      }
+      await navigation
+        .getByRole('link', {
+          name: new RegExp(`${escapeRegex(scenario.label)}$`),
+        })
+        .click();
 
       await expect(page).toHaveURL(
         new RegExp(`${escapeRegex(scenario.expectedPath)}\\/?$`)
@@ -182,17 +179,12 @@ test.describe('Navegación interna de contenido', () => {
   test('el pie incluye acceso a la Política de Privacidad', async ({
     page,
   }) => {
+    await acceptCookiesBeforeNavigation(page);
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     const footer = page.getByRole('contentinfo');
-    await Promise.all([
-      page.waitForURL(/\/politica-de-privacidad\/?$/, {
-        waitUntil: 'domcontentloaded',
-      }),
-      footer
-        .getByRole('link', { name: 'Política de Privacidad', exact: true })
-        .click(),
-    ]);
+    await footer.locator('a[href="/politica-de-privacidad"]').click();
+    await expect(page).toHaveURL(/\/politica-de-privacidad\/?$/);
 
     await expect(
       page.getByRole('heading', {
@@ -225,19 +217,15 @@ test.describe('Cabecera móvil y preferencias', () => {
     await expect(header).not.toHaveClass(/cs-active/);
   });
 
-  test('permite abrir el desplegable y cambiar el modo de color', async ({
-    page,
-  }) => {
+  test('permite abrir el menú y cambiar el modo de color', async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' });
 
     await page.locator('#mobile-menu-toggle').click();
-
-    const projectsButton = page.getByRole('button', {
-      name: 'Proyectos',
-      exact: true,
-    });
-    await projectsButton.click();
-    await expect(projectsButton).toHaveAttribute('aria-expanded', 'true');
+    const menuToggle = page.getByRole('button', { name: /cerrar menú/i });
+    await expect(menuToggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(
+      page.getByRole('heading', { name: 'Explora el sitio' })
+    ).toBeVisible();
 
     const themeToggle = page.locator('#dark-mode-toggle');
     await expect(themeToggle).toHaveAccessibleName('Activar modo oscuro');

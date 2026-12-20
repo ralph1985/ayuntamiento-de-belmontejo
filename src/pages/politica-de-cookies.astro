@@ -9,10 +9,7 @@ import contactInfo, {
   getPrimaryPhone,
 } from '@js/contact';
 import Button from '@components/ui/Button.astro';
-import { getImage } from 'astro:assets';
-import vistaAerea from '../../public/assets/images/vista_aerea.jpg';
-
-const optimizedImage = await getImage({ src: vistaAerea });
+import landingImage from '@data/landingImage';
 
 const pageTitle = `Política de Cookies - ${contactInfo.entity.name}`;
 const description = `Información detallada sobre el uso de cookies en el sitio web del ${contactInfo.entity.name} y cómo gestionar sus preferencias.`;
@@ -29,7 +26,7 @@ const primaryOfficeLines = primaryOffice
 ---
 
 <BaseLayout title={pageTitle} description={description}>
-  <Landing title="🍪 Política de Cookies" image={optimizedImage}>
+  <Landing title="Política de Cookies" image={landingImage}>
     <p class="subtitle">
       Información sobre el uso de cookies en el sitio web del {
         contactInfo.entity.name
@@ -39,7 +36,7 @@ const primaryOfficeLines = primaryOffice
     </p>
   </Landing>
   <section class="cookie-policy">
-    <div class="container">
+    <div class="site-container site-container--reading">
       <div class="cookie-policy-content">
         <section class="policy-section">
           <h2>¿Qué son las cookies?</h2>
@@ -91,56 +88,8 @@ const primaryOfficeLines = primaryOffice
                     <code>analytics-consent</code> - Almacena su preferencia sobre
                     cookies analíticas
                   </li>
-                  <li>
-                    <code>_GRECAPTCHA</code> - Protege el formulario de contacto mediante
-                    Google reCAPTCHA; valida que la interacción proviene de un usuario
-                    legítimo
-                  </li>
                 </ul>
               </div>
-            </div>
-          </div>
-
-          <div class="cookie-type">
-            <h3>🛡️ Protección antiabuso (Google reCAPTCHA)</h3>
-            <div class="cookie-details">
-              <p>
-                <strong>Finalidad:</strong> Evitar envíos automáticos y ataques de
-                spam en el formulario de contacto. Estas cookies son necesarias para
-                garantizar la seguridad del servicio.
-              </p>
-              <p><strong>Proveedor:</strong> Google LLC (reCAPTCHA v3)</p>
-              <p>
-                <strong>Datos tratados:</strong> Dirección IP, movimientos del ratón,
-                eventos de teclado y otras señales de interacción destinadas a evaluar
-                si la solicitud es legítima.
-              </p>
-              <p>
-                <strong>Duración:</strong> Hasta 6 meses según la cookie (_GRECAPTCHA).
-              </p>
-              <div class="cookie-list">
-                <h4>Cookies específicas:</h4>
-                <ul>
-                  <li>
-                    <code>_GRECAPTCHA</code> - Se utiliza para proporcionar análisis
-                    de riesgo y proteger los formularios frente a abusos.
-                  </li>
-                </ul>
-              </div>
-              <p class="privacy-note">
-                <strong>Nota de privacidad:</strong> El uso de reCAPTCHA está sujeto
-                a la
-                <a
-                  href="https://policies.google.com/privacy"
-                  rel="noreferrer"
-                  target="_blank">Política de Privacidad</a
-                > y a los
-                <a
-                  href="https://policies.google.com/terms"
-                  rel="noreferrer"
-                  target="_blank">Términos de Servicio</a
-                > de Google.
-              </p>
             </div>
           </div>
 
@@ -172,6 +121,24 @@ const primaryOfficeLines = primaryOffice
               <p class="privacy-note">
                 <strong>Nota de privacidad:</strong> Todas las cookies analíticas
                 tienen la anonimización de IP activada para proteger su privacidad.
+              </p>
+            </div>
+          </div>
+
+          <div class="cookie-type">
+            <h3>Enlaces externos de Instagram</h3>
+            <div class="cookie-details">
+              <p>
+                Algunas páginas muestran publicaciones resumidas del perfil
+                oficial del Ayuntamiento mediante contenido propio de esta web.
+                Los enlaces a Instagram se abren en el sitio de ese tercero y
+                quedan sujetos a sus propias tecnologías y políticas de
+                privacidad.
+              </p>
+              <p>
+                Si no desea visitar contenido externo, puede consultar la
+                información resumida directamente en esta web sin cargar el
+                reproductor de Instagram.
               </p>
             </div>
           </div>
@@ -302,7 +269,7 @@ const primaryOfficeLines = primaryOffice
             {
               primaryEmail && (
                 <p>
-                  <strong>📧 Email:</strong>
+                  <strong>Email:</strong>{' '}
                   <a href={`mailto:${primaryEmail.address}`}>
                     {primaryEmail.address}
                   </a>
@@ -312,7 +279,7 @@ const primaryOfficeLines = primaryOffice
             {
               primaryPhone && (
                 <p>
-                  <strong>📞 Teléfono:</strong>
+                  <strong>Teléfono:</strong>{' '}
                   <a href={`tel:${primaryPhone.href}`}>
                     {primaryPhone.display}
                   </a>
@@ -322,7 +289,7 @@ const primaryOfficeLines = primaryOffice
             {
               primaryOffice && (
                 <p>
-                  <strong>📍 Dirección:</strong>
+                  <strong>Dirección:</strong>{' '}
                   {primaryOfficeLines.map((line, index) => (
                     <>
                       {line}

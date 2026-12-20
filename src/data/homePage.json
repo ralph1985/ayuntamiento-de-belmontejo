@@ -9,7 +9,7 @@
     "primaryHref": "/sobre-el-pueblo/",
     "secondaryLabel": "Contactar",
     "secondaryHref": "/contacto/",
-    "desktopImage": "/assets/images/vista_aerea.png",
+    "desktopImage": "/assets/images/vista_aerea.webp",
     "mobileImage": "/assets/images/vista_aerea.webp"
   },
   "services": [
@@ -17,19 +17,22 @@
       "icon": "/assets/svgs/service1.svg",
       "iconAlt": "Historia y patrimonio",
       "title": "Historia y Patrimonio",
-      "description": "Vestigios arqueológicos, patrimonio local e historia de Belmontejo."
+      "description": "La iglesia, las fuentes y la historia que forman parte de la identidad local.",
+      "href": "/sobre-el-pueblo/#historia"
     },
     {
       "icon": "/assets/svgs/service2.svg",
       "iconAlt": "Naturaleza y paisaje",
       "title": "Naturaleza y Paisaje",
-      "description": "Campos de la Manchuela, caminos rurales y el paisaje que rodea el municipio."
+      "description": "Campos, caminos rurales y lugares para descubrir el entorno del municipio.",
+      "href": "/sobre-el-pueblo/#naturaleza"
     },
     {
       "icon": "/assets/svgs/service3.svg",
       "iconAlt": "Tradición y cultura",
       "title": "Tradición y Cultura",
-      "description": "Fiestas, costumbres y vida cotidiana de Belmontejo."
+      "description": "La Enramá, las fiestas y las costumbres que mantienen viva la memoria del pueblo.",
+      "href": "/sobre-el-pueblo/#tradiciones"
     }
   ],
   "villageStory": {
@@ -47,7 +50,16 @@
     "title": "Comunicados y noticias",
     "description": "Consulta los últimos bandos y las noticias del Ayuntamiento.",
     "buttonLabel": "Todas las noticias",
-    "buttonHref": "/noticias/"
+    "buttonHref": "/noticias/",
+    "bandosButtonLabel": "Todos los bandos",
+    "bandosButtonHref": "/bandos/"
+  },
+  "instagram": {
+    "eyebrow": "Redes sociales",
+    "title": "La actualidad del pueblo, también en Instagram",
+    "description": "Avisos, actividades y proyectos del Ayuntamiento de Belmontejo, resumidos para consultarlos de un vistazo.",
+    "buttonLabel": "Ver toda la actualidad",
+    "buttonHref": "/instagram/"
   },
   "community": {
     "eyebrow": "Comunidad",

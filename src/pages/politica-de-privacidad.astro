@@ -8,12 +8,10 @@ import contactInfo, {
   getPrimaryOffice,
   getPrimaryPhone,
 } from '@js/contact';
-import { getImage } from 'astro:assets';
-import vistaAerea from '../../public/assets/images/vista_aerea.jpg';
+import landingImage from '@data/landingImage';
 
 const pageTitle = `Política de Privacidad - ${contactInfo.entity.name}`;
 const description = `Conoce cómo tratamos tus datos personales en el ${contactInfo.entity.name}, qué derechos te asisten y cómo ejercerlos conforme al RGPD y la LOPDGDD.`;
-const optimizedImage = await getImage({ src: vistaAerea });
 const primaryPhone = getPrimaryPhone();
 const primaryEmail = getPrimaryEmail();
 const primaryOffice = getPrimaryOffice();
@@ -28,9 +26,9 @@ const primaryOfficeLines = primaryOffice
 const processingActivities = [
   {
     title: 'Gestión de consultas y solicitudes ciudadanas',
-    data: 'Nombre y apellidos, teléfono, correo electrónico, contenido de la consulta, metadatos técnicos básicos (IP, agente de usuario)',
+    data: 'Nombre y apellidos, teléfono, correo electrónico y contenido de la consulta',
     purpose:
-      'Registrar y dar respuesta a peticiones, incidencias o solicitudes recibidas a través de formularios, correo electrónico o teléfono',
+      'Dar respuesta a peticiones, incidencias o solicitudes recibidas por correo electrónico o teléfono',
     legalBasis: 'Consentimiento de la persona interesada (art. 6.1.a RGPD)',
   },
   {
@@ -53,7 +51,7 @@ const processingActivities = [
 
 const retentionPolicies = [
   {
-    context: 'Consultas recibidas vía formulario o email',
+    context: 'Consultas recibidas vía email o teléfono',
     period:
       'Se conservarán mientras se tramita la solicitud y, una vez resuelta, durante los plazos necesarios para atender posibles responsabilidades administrativas (hasta 5 años).',
   },
@@ -76,7 +74,7 @@ const retentionPolicies = [
 ---
 
 <BaseLayout title={pageTitle} description={description}>
-  <Landing title="🔒 Política de Privacidad" image={optimizedImage}>
+  <Landing title="Política de Privacidad" image={landingImage}>
     <p class="subtitle">
       Compromiso del {contactInfo.entity.name} con la protección de los datos personales
       <br />
@@ -85,7 +83,7 @@ const retentionPolicies = [
   </Landing>
 
   <section class="privacy-policy">
-    <div class="container">
+    <div class="site-container site-container--reading">
       <div class="policy-section">
         <h2>1. Responsable del tratamiento</h2>
         <div class="info-grid">
@@ -110,7 +108,7 @@ const retentionPolicies = [
               {
                 primaryPhone && (
                   <li>
-                    Teléfono:
+                    Teléfono:{' '}
                     <a href={`tel:${primaryPhone.href}`}>
                       {primaryPhone.display}
                     </a>
@@ -120,7 +118,7 @@ const retentionPolicies = [
               {
                 primaryEmail && (
                   <li>
-                    Correo electrónico:
+                    Correo electrónico:{' '}
                     <a href={`mailto:${primaryEmail.address}`}>
                       {primaryEmail.address}
                     </a>
@@ -128,8 +126,12 @@ const retentionPolicies = [
                 )
               }
               <li>
-                Sede electrónica / web:
-                <a href={contactInfo.entity.domain} rel="noopener noreferrer">
+                Sede electrónica / web:{' '}
+                <a
+                  href={contactInfo.entity.domain}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {contactInfo.entity.domain}
                 </a>
               </li>
@@ -202,9 +204,9 @@ const retentionPolicies = [
         <ul>
           <li>
             Proveedores tecnológicos necesarios para la prestación del servicio
-            (alojamiento, mantenimiento web, herramientas de correo), con los
-            que se han firmado contratos de encargo de tratamiento conforme al
-            art. 28 RGPD.
+            (alojamiento y mantenimiento web). El formulario de contacto no
+            transmite datos a este sitio: abre la aplicación de correo elegida
+            por la persona usuaria para que envíe el mensaje directamente.
           </li>
           <li>
             Google LLC, únicamente cuando la persona usuaria acepta las cookies
@@ -272,8 +274,10 @@ const retentionPolicies = [
         <p>
           Si considera que sus derechos no han sido atendidos, puede presentar
           una reclamación ante la Agencia Española de Protección de Datos (AEPD)
-          a través de <a href="https://www.aepd.es" rel="noopener noreferrer"
-            >www.aepd.es</a
+          a través de <a
+            href="https://www.aepd.es"
+            target="_blank"
+            rel="noopener noreferrer">www.aepd.es</a
           > o en la calle Jorge Juan 6, 28001 Madrid.
         </p>
       </div>

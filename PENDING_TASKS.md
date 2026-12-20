@@ -3,11 +3,12 @@
 ## Cumplido
 
 - Privacidad: página informativa creada en `src/pages/politica-de-privacidad.astro` con responsable, finalidades, legitimación, cesiones, derechos y canal de reclamaciones actualizado en noviembre de 2025.
-- Cookies: banner de consentimiento granular y carga de GA/Sentry solo con consentimiento; IP anonimizada en GA. Página específica existente: `src/pages/politica-de-cookies.astro`.
-- SEO: `@astrojs/sitemap` activo y `robots.txt` bloquea `/admin`; Open Graph y `canonical` en el layout.
+- SEO: `@astrojs/sitemap` activo; Open Graph y `canonical` en el layout.
 - Sede electrónica: enlace en footer data (`src/data/footerServices.json`).
-- CMS: Decap CMS con OAuth y menú condicionado por `PUBLIC_ADMIN_MENU`. Robots bloquea `/admin`.
-- Contacto: formulario en `src/pages/contacto.astro` con backend `/api/contacto.json`, reCAPTCHA + Resend, validación server-side y casilla obligatoria de aceptación con cláusula informativa visible bajo el botón.
+- Contenido editorial: textos, noticias, bandos y datos fijos versionados en `src/content` y `src/data`.
+- Contacto: formulario en `src/pages/contacto.astro` con validación en el navegador, generación de `mailto:` hacia `alcaldia@belmontejo.es` y fallback visible para copiar la dirección.
+- Seguridad HTTP: cabeceras de seguridad configuradas en `vercel.json`, incluyendo HSTS, CSP, protección anti-iframe, MIME sniffing, referrer y permisos del navegador.
+- Dependencias: `astro`, `@astrojs/vercel` y `nodemailer` actualizados a versiones sin vulnerabilidades conocidas según `pnpm audit --prod`.
 - Canónicos/OG: el layout base normaliza la URL a partir del dominio definido en `contact-info.json`, evitando duplicidades de protocolo o barra final.
 - Datos estructurados: `BaseLayout` emite `GovernmentOrganization` y las plantillas de noticias/bandos generan `NewsArticle` con URLs normalizadas.
 
@@ -28,13 +29,7 @@
 
 ### Atención ciudadana y formularios
 
-- **Media** Remitente Resend: dar de alta un remitente oficial con dominio `@belmontejo.es` en Resend y actualizar `contact.formSender` desde Decap CMS para dejar de usar `onboarding@resend.dev`.
-- **Media** Antiabuso del formulario de contacto: añadir medidas específicas de captcha, rate limiting y logging básico para detectar automatización y abuso incluso tras añadir el backend.
-- **Media** reCAPTCHA: cuando se confirme el dominio definitivo, añadirlo a los dominios permitidos en Google reCAPTCHA y actualizar las claves/configuración si es necesario para evitar bloqueos.
-
 ### Seguridad y operaciones
-
-- **Alta** Seguridad: cabeceras HTTP (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, COOP/COEP) no configuradas. En Vercel se pueden aplicar vía middleware de Astro o `vercel.json` (headers).
 
 ### SEO y analítica
 
@@ -49,7 +44,6 @@
 - **Alta** Tests de integración: definir una suite que cubra flujos completos (p. ej., creación/edición de bandos vía CMS mock + render en frontend) y servicios como `fetch-bandos.js`, de modo que validemos la integración entre scripts, contenido y UI más allá de los e2e visuales.
 - **Alta** Revisar tipados TypeScript: auditar componentes, scripts y configuración para asegurar tipados estrictos (comprobar/activar `strict` en `tsconfig`, añadir tipos en layouts, scripts y endpoints y documentar las convenciones en el repo).
 - **Media** Dependencias pnpm: crear una rutina trimestral para revisar qué paquetes pueden actualizarse (todas las versiones están fijadas). Documentar en `PENDING_TASKS.md` o un changelog interno qué versión tenía cada paquete y cuál se sube, y apoyarse en Codex/Dependabot para automatizar PRs.
-- **Alta** Actualización de seguridad retenida: subir `astro` a `>=7.1.0` y `@astrojs/vercel` a `>=11.0.3` cuando las versiones hayan superado la cuarentena de siete días de pnpm; no añadir excepciones a `minimumReleaseAge`.
 
 ## Bug detectado
 

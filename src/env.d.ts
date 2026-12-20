@@ -3,17 +3,14 @@
 /// <reference types="astro/client" />
 
 interface ImportMetaEnv {
-  readonly PUBLIC_SENTRY_DSN?: string;
-  readonly PUBLIC_SENTRY_ENVIRONMENT?: string;
-  readonly PUBLIC_SENTRY_RELEASE?: string;
-  readonly PUBLIC_SENTRY_TRACES_SAMPLE_RATE?: string;
   readonly PUBLIC_APP_VERSION?: string;
-  readonly SENTRY_DSN?: string;
-  readonly SENTRY_ENVIRONMENT?: string;
-  readonly SENTRY_RELEASE?: string;
-  readonly SENTRY_TRACES_SAMPLE_RATE?: string;
 }
 
 interface ImportMeta {
   readonly env: ImportMetaEnv;
+}
+
+interface Window {
+  // eslint-disable-next-line no-unused-vars
+  __applyMunicipalTheme?: (theme: 'light' | 'dark', persist?: boolean) => void;
 }
