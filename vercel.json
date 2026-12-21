@@ -40,5 +40,5 @@
       ]
     }
   ],
-  "ignoreCommand": "bash -c 'if [[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" && \"$VERCEL_GIT_COMMIT_REF\" != \"develop\" ]]; then echo \"Build skipped for branch $VERCEL_GIT_COMMIT_REF\"; exit 0; else exit 1; fi'"
+  "ignoreCommand": "bash -c 'case \"$VERCEL_GIT_COMMIT_REF\" in main|develop|automation/web-edit-belmontejo-*) exit 1 ;; *) echo \"Build skipped for branch $VERCEL_GIT_COMMIT_REF\"; exit 0 ;; esac'"
 }
