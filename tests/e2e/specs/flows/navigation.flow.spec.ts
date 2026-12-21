@@ -15,7 +15,7 @@ const navigationScenarios: NavigationScenario[] = [
   {
     label: 'Inicio',
     expectedPath: '/',
-    expectedHeading: /La vida del pueblo, cerca de ti/i,
+    expectedHeading: /Descubre Belmontejo/i,
     startPath: '/sobre-el-pueblo',
   },
   {
