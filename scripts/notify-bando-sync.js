@@ -100,6 +100,8 @@ export async function getChangedBandoFiles(commit) {
     '--no-commit-id',
     '--name-only',
     '-r',
+    '-m',
+    '--first-parent',
     commit,
     '--',
     'src/content/bandos',
