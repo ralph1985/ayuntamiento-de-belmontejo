@@ -6,7 +6,7 @@ date: 2026-11-25T14:55:52.000Z
 category: 'Info General'
 guid: 'https://www.bandomovil.com/vercomunicado.php?cod_municipio=belmontejo&amp;id=1687494'
 link: 'https://www.bandomovil.com/vercomunicado.php?cod_municipio=belmontejo&amp;id=1687494'
-isFeatured: true
+isFeatured: false
 isUsefulForGuide: false
 guideDecisionSource: codex
 ---
