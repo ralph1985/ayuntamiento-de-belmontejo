@@ -93,17 +93,10 @@ if [[ -f "$PROJECT_ROOT/.env" ]]; then
 fi
 
 PHASE='preparación de dependencias'
-if [[ -d "$PROJECT_ROOT/node_modules" ]] &&
-  /usr/bin/cmp -s "$PROJECT_ROOT/package.json" "$WORKTREE_DIR/package.json" &&
-  /usr/bin/cmp -s "$PROJECT_ROOT/pnpm-lock.yaml" "$WORKTREE_DIR/pnpm-lock.yaml"
-then
-  ln -s "$PROJECT_ROOT/node_modules" "$WORKTREE_DIR/node_modules"
-else
-  (
-    cd "$WORKTREE_DIR"
-    "$PNPM_BIN" install --frozen-lockfile --prefer-offline
-  )
-fi
+(
+  cd "$WORKTREE_DIR"
+  "$PNPM_BIN" install --frozen-lockfile --prefer-offline
+)
 
 PHASE='extracción de Instagram'
 (
